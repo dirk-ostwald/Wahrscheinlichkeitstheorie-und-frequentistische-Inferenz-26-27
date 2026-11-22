@@ -41,12 +41,10 @@ Prof. Dr. Dirk Ostwald
 
 # 
 \large
-\setstretch{2.2}
+\setstretch{2.7}
 \vfill
 
-Definition
-
-Multivariate Verteilungen 
+Definition und multivariate Verteilungen 
 
 Marginalverteilungen
 
@@ -60,12 +58,10 @@ Selbstkontrollfragen
 
 # 
 \large
-\setstretch{2.2}
+\setstretch{2.7}
 \vfill
 
-**Definition**
-
-Multivariate Verteilungen 
+Definition und multivariate Verteilungen 
 
 Marginalverteilungen
 
@@ -77,89 +73,61 @@ Selbstkontrollfragen
 
 \vfill
 
-# Definition
-\small
-\begin{definition}[Zufallsvektor]
+# Definition und multivariate Verteilungen
+\footnotesize
+
+\begin{definition}[Zufallsvektor und multivariate Verteilung]
 \justifying
-$(\Omega, \mathcal{A}, \mathbb{P})$ sei ein Wahrscheinlichkeitsraum und 
-$(\mathcal{X},\mathcal{S})$ sei ein $n$-dimensionaler Messraum. 
-Ein $n$-dimensionaler \textit{Zufallsvektor} ist definiert als eine Abbildung
+Es sei $(\Omega,\mathcal{A},\mathbb{P})$ ein Wahrscheinlichkeitsraum und
+$(\mathcal{X},\mathcal{S})$ ein $n$-dimensionaler Messraum. Dann heißt eine
+Abbildung
 \begin{equation}
-\xi:\Omega \to \mathcal{X}, \omega \mapsto \xi(\omega) :=
+\xi:\Omega\to\mathcal{X},\quad
+\omega\mapsto\xi(\omega):=
 \begin{pmatrix}
-\xi_1(\omega) \\
-\vdots  	\\
+\xi_1(\omega)\\
+\vdots\\
 \xi_n(\omega)
 \end{pmatrix}
 \end{equation}
-mit der \textit{Messbarkeitseigenschaft}
+ein \textit{$n$-dimensionaler Zufallsvektor}, wenn sie die
+\textit{Messbarkeitseigenschaft}
 \begin{equation}
-\{\omega \in \Omega|\xi(\omega) \in S \} \in \mathcal{A} \mbox{ für alle } S \in \mathcal{S}.
+\{\omega\in\Omega\mid\xi(\omega)\in S\}\in\mathcal{A}
+\quad\mbox{für alle }S\in\mathcal{S}
 \end{equation}
+besitzt. Weiterhin heißt die durch
+\begin{equation}
+\mathbb{P}_\xi:\mathcal{S}\to[0,1],\quad S\mapsto\mathbb{P}_\xi(S)
+:=\mathbb{P}\left(\xi^{-1}(S)\right)
+=\mathbb{P}\left(\{\omega\in\Omega\mid\xi(\omega)\in S\}\right)
+\end{equation}
+definierte Abbildung die \textit{multivariate Verteilung des Zufallsvektors $\xi$}.
+Dabei nennt man $\mathcal{X}$ den \textit{Ergebnisraum des Zufallsvektors $\xi$} und
+für ein $\omega\in\Omega$ den Wert $\xi(\omega)$ eine
+\textit{Realisierung des Zufallsvektors $\xi$}.
 \end{definition}
-\vspace{-2mm}
-\footnotesize
-Bemerkungen
-\vspace{-2mm}
 
-* $\xi$ ist hier eine univariate, vektorwertige Abbildung.
-* Das Standardbeispiel für $(\mathcal{X},\mathcal{S})$ ist $(\mathbb{R}^n, \mathcal{B}(\mathbb{R}^n))$.
-* Wir verzichten auf eine explizite Einführung $n$-dimensionaler $\sigma$-Algebren wie $\mathcal{B}(\mathbb{R}^n)$.
-* Ohne Beweis halten wir fest, dass $\xi$ messbar ist, wenn die Funktionen $\xi_1,...,\xi_n$ messbar sind.
-* Die Komponentenfunktionen eines Zufallsvektors sind Zufallsvariablen.
-* Ein $n$-dimensionaler Zufallsvektor ist die Konkatenation von $n$ Zufallsvariablen.
-* Für $n := 1$ ist ein Zufallsvektor eine Zufallsvariable.
-* Für einen Zufallsvektor schreiben wir auch häufig $\xi:= (\xi_1,...,\xi_n)$.
-
-
-# Definition
+# Definition und multivariate Verteilungen
 \vspace{.2cm}
 \center
 ```{r, echo = FALSE,out.width = "100%"}
 knitr::include_graphics("4-Abbildungen/wtfi-4-zufallsvektor.pdf")
 ```
 
-# 
-\large
-\setstretch{2.2}
-\vfill
-
-Definition
-
-**Multivariate Verteilungen** 
-
-Marginalverteilungen
-
-Bedingte Verteilungen 
-
-Unabhängige Zufallsvariablen
-
-Selbstkontrollfragen
-
-\vfill
-
-# Multivariate Verteilungen
-\small
-\begin{definition}[Multivariate Verteilung]
-\justifying
-$(\Omega, \mathcal{A}, \mathbb{P})$ sei ein Wahrscheinlichkeitsraum, 
-$(\mathcal{X},\mathcal{S})$ sei ein $n$-dimensionaler Messraum und
-\begin{equation}
-\xi : \Omega \to \mathcal{X}, \omega \mapsto \xi(\omega)
-\end{equation}
-sei ein Zufallsvektor. Dann heißt das Wahrscheinlichkeitsmaß $\mathbb{P}_\xi$, 
-definiert durch
-\begin{equation}
-\mathbb{P}_\xi : \mathcal{S} \to [0,1], S \mapsto \mathbb{P}_\xi(S)
-:= \mathbb{P}(\xi^{-1}(S))
- = \mathbb{P}\left(\{\omega \in \Omega|\xi(\omega) \in S\}\right)
-\end{equation}
-die \textit{multivariate Verteilung des Zufallsvektors $\xi$}.
-\end{definition}
+# Multivariate Verteilung
 \footnotesize
 Bemerkungen
 
-* Der Einfachheit halber spricht man oft auch nur von "der Verteilung des Zufallsvektors $\xi$".
+* $\xi$ ist hier eine univariate, vektorwertige Abbildung.
+* Das Standardbeispiel für $(\mathcal{X},\mathcal{S})$ ist  $(\mathbb{R}^n, \mathcal{B}(\mathbb{R}^n))$.
+* Wir verzichten auf eine explizite Einführung $n$-dimensionaler   $\sigma$-Algebren wie $\mathcal{B}(\mathbb{R}^n)$.
+* Ohne Beweis halten wir fest, dass $\xi$ messbar ist, wenn die Funktionen   $\xi_1,...,\xi_n$ messbar sind.
+* Wie bei den Zufallsvariablen ist als $\mathbb{P}_\xi$ ein Wahrscheinlichkeitsmaß.
+* Die Komponentenfunktionen eines Zufallsvektors sind Zufallsvariablen.
+* Ein $n$-dimensionaler Zufallsvektor ist also die Konkatenation von $n$ Zufallsvariablen.
+* Für $n := 1$ ist ein Zufallsvektor eine Zufallsvariable.
+* Für einen Zufallsvektor schreiben wir auch häufig $\xi:= (\xi_1,...,\xi_n)$.
 * Die Notationskonventionen für Zufallsvariablen gelten für Zufallsvektoren analog, z.B.
 \begin{align}
 \begin{split}
@@ -183,8 +151,8 @@ Bemerkungen
 * Relationsoperatoren wie $\le$ werden hier \textit{komponentenweise} verstanden.
 * Zum Beispiel heißt $x \le y$ für $x,y \in \mathbb{R}^n$, dass $x_i \le y_i$ für alle $i = 1,...,n$.
 
-# Multivariate Verteilungen
-\small
+# Definition und multivariate Verteilungen
+\footnotesize
 \begin{definition}[Multivariate kumulative Verteilungsfunktion]
 \justifying
 $\xi = (\xi_1,\ldots,\xi_n)$ sei ein Zufallsvektor mit Ergebnisraum
@@ -202,8 +170,8 @@ Bemerkung
 * Die Relation $\xi \le x$ wird komponentenweise verstanden. Somit gilt
   $P_\xi(x) = \mathbb{P}(\xi \le x)$.
 
-# Multivariate Verteilungen
-\small
+# Definition und multivariate Verteilungen
+\footnotesize
 \begin{definition}[Diskreter Zufallsvektor, Multivariate WMF]
 \justifying
 $\xi$ sei ein Zufallsvektor mit Ergebnisraum $\mathcal{X}$. $\xi$ heißt 
@@ -229,12 +197,13 @@ Bemerkungen
 * Wie univariate WMFen sind multivariate WMFen nicht-negativ und normiert.
 
 
-# Multivariate Verteilungen
+# Definition und multivariate Verteilungen
+\small
 Beispiel (Multivariate Wahrscheinlichkeitsmassefunktion)
 
 \vspace{2mm}
 
-\small
+\footnotesize
 \justifying
 
 Wir betrachten einen zweidimensionalen Zufallsvektor $\xi:= (\xi_1,\xi_2)$, der Werte 
@@ -255,12 +224,13 @@ $x_1 = 3$		&	$(3,1)$		&	$(3,2)$		&	$(3,3)$		&	$(3,4)$		\\
 \vspace{1mm}
 
 
-# Multivariate Verteilungen
+# Definition und multivariate Verteilungen
+\small
 Beispiel (Multivariate Wahrscheinlichkeitsmassefunktion)
 
 \vspace{2mm}
 
-\small
+\footnotesize
 \justifying
 
 Wir betrachten einen zweidimensionalen Zufallsvektor $\xi:= (\xi_1,\xi_2)$, der Werte 
@@ -292,8 +262,8 @@ Man beachte, dass
 \end{equation}
 
 
-# Multivariate Verteilungen
-\small
+# Definition und multivariate Verteilungen
+\footnotesize
 \begin{definition}[Kontinuierlicher Zufallsvektor, Multivariate WDF]
 \justifying
 Ein Zufallsvektor $\xi$ heißt \textit{kontinuierlich}, wenn $\mathbb{R}^n$ der 
@@ -329,12 +299,10 @@ Bemerkungen
 
 # 
 \large
-\setstretch{2.2}
+\setstretch{2.7}
 \vfill
 
-Definition
-
-Multivariate Verteilungen
+Definition und multivariate Verteilungen
 
 **Marginalverteilungen**
 
@@ -348,7 +316,7 @@ Selbstkontrollfragen
 
 
 # Marginalverteilungen
-\small
+\footnotesize
 \begin{definition}[Univariate Marginalverteilung]
 \justifying
 $(\Omega, \mathcal{A}, \mathbb{P})$ sei ein Wahrscheinlichkeitsraum, 
@@ -390,20 +358,20 @@ Bemerkungen
 mit Wahrscheinlichkeitsmassefunktion $p_\xi$ und Komponentenergebnisräumen 
 $\mathcal{X}_1, ..., \mathcal{X}_n$. Dann ergibt sich die 
 Wahrscheinlichkeitsmassefunktion der $i$ten Komponente $\xi_i$ von $\xi$ als
-\begin{multline}
-p_{\xi_i} : \mathcal{X}_i \to [0,1], x_i \mapsto p_{\xi_i}(x_i) := 
-\sum_{x_1} \cdots \sum_{x_{i-1}} \sum_{x_{i+1}} \cdots \sum_{x_n} p_\xi(x_1,...,x_{i-1},x_i,x_{i+1}, ...,x_n).
-\end{multline}
+\begin{equation*}
+p_{\xi_i} : \mathcal{X}_i \to [0,1],  
+x_i \mapsto p_{\xi_i}(x_i) := \sum_{x_1} \cdots \sum_{x_{i-1}} \sum_{x_{i+1}} \cdots \sum_{x_n} p_\xi(x_1,...,x_{i-1},x_i,x_{i+1}, ...,x_n).
+\end{equation*}
 (2) $\xi= (\xi_1,...,\xi_n)$ sei ein $n$-dimensionaler kontinuierlicher Zufallsvektor 
 mit Wahrscheinlichkeitsdichtefunktion $p_\xi$ und Komponentenergebnisraum $\mathbb{R}$. 
 Dann ergibt sich die Wahrscheinlichkeitsdichtefunktion der $i$ten Komponente $\xi_i$ von $\xi$ als
-\begin{multline}
-p_{\xi_i} : \mathbb{R} \to \mathbb{R}_{\ge 0},  \\
+\begin{equation*}
+p_{\xi_i} : \mathbb{R} \to \mathbb{R}_{\ge 0},   
 x_i \mapsto  p_{\xi_i}(x_i) := 
 \smallint_{x_1} \cdots \smallint_{x_{i-1}} \smallint_{x_{i+1}} \cdots \smallint_{x_n}
    p_\xi(x_1,..., x_{i-1},x_i,x_{i+1}, ...,x_n)
    \,dx_1...\,dx_{i-1}\,dx_{i+1}...\,dx_n.
-\end{multline}
+\end{equation*}
 \end{theorem}
 \vspace{-2mm}
 Bemerkungen
@@ -415,18 +383,17 @@ Bemerkungen
 
 
 # Marginalverteilungen
+\small
 Beispiel (Marginale Wahrscheinlichkeitsmassefunktionen)
 
 \vspace{2mm}
 
-\small
+\footnotesize
 \justifying
 
 Wir betrachten erneut den zweidimensionalen Zufallsvektor $\xi:= (\xi_1,\xi_2)$, der 
 Werte in $\mathcal{X} := \mathcal{X}_1 \times \mathcal{X}_2$ annimmt, wobei 
 $\mathcal{X}_1 := \{1,2,3\}$ und $\mathcal{X}_2 = \{1,2,3,4\}$ seien. 
-\vspace{1mm}
-
 Basierend auf der oben definierten WMF ergeben sich folgende marginale WMFen 
 $p_{\xi_1}$ und $p_{\xi_2}$:
 \vspace{2mm}
@@ -442,25 +409,25 @@ $p_{\xi_2}(x_2)$  &  $0.2$	 	&  $0.3$ 	&  $0.3$ 	&  $0.2$    & 	\\
 \end{tabular}
 \end{center}
 \end{table}
-\vspace{2mm}
 
-Es gilt
+\vspace{2mm}
+Bemerkungen
+\vspace{-1mm}
+
+* Es gelten 
 \begin{equation}
-1 
-= \sum_{x_1 = 1}^3 \sum_{x_2 = 1}^4 p_{\xi}(x_1,x_2) 
-= \sum_{x_1 = 1}^3 p_{\xi_1}(x_1) 
+1 = \sum_{x_1=1}^3\sum_{x_2=1}^4 p_\xi(x_1,x_2) =\sum_{x_1=1}^3 p_{\xi_1}(x_1)
 \mbox{ und }
-1
-= \sum_{x_2 = 1}^4 \sum_{x_1 = 1}^3 p_{\xi}(x_1,x_2)
-= \sum_{x_2 = 1}^4 p_{\xi_2}(x_2).
+1 = \sum_{x_2=1}^4\sum_{x_1=1}^3 p_\xi(x_1,x_2) = \sum_{x_2=1}^4 p_{\xi_2}(x_2).
 \end{equation}
-Aus der Normiertheit von $p_\xi$ folgt also unmittelbar die Normiertheit
-von $p_{\xi_1}$ und $p_{\xi_2}$.
+* Aus der Normiertheit von $p_\xi$ folgt also die Normiertheit von $p_{\xi_1}$ und $p_{\xi_2}$.
+
 
 # Marginalverteilungen
+\small
 Beispiel (Marginale Wahrscheinlichkeitsmassefunktionen)
 
-\small
+\footnotesize
 \justifying
 Ein Realisierungsbeispiel mithilfe relativer Häufigkeiten mag den Begriff der 
 marginalen WMF intuitiv verdeutlichen. Nehmen wir an, wir hätten $n = 100$ (unabhängige) 
@@ -485,12 +452,10 @@ hier also die entsprechenden relativen Häufigkeiten.
 
 # 
 \large
-\setstretch{2.2}
+\setstretch{2.7}
 \vfill
 
-Definition
-
-Multivariate Verteilungen
+Definition und multivariate Verteilungen
 
 Marginalverteilungen
 
@@ -567,16 +532,21 @@ p_{\xi_1|\xi_2}(x_1|x_2)
 
 
 # Bedingte Verteilungen
+\small
 Beispiel (Bedingte Wahrscheinlichkeitsmassefunktionen)
 
 \vspace{2mm}
-\small
-\justifying
-Für den bisherigen Zufallsvektor ergeben sich die bedingten WMFen von
-$\xi_1$ gegeben $\xi_2=x_2$ durch Division jeder Spalte der gemeinsamen
-WMF durch die zugehörige Marginalwahrscheinlichkeit $p_{\xi_2}(x_2)$.
 
-\vspace{2mm}
+\footnotesize
+\justifying
+
+Wir betrachten erneut den zweidimensionalen Zufallsvektor $\xi:= (\xi_1,\xi_2)$, der 
+Werte in $\mathcal{X} := \mathcal{X}_1 \times \mathcal{X}_2$ annimmt, wobei 
+$\mathcal{X}_1 := \{1,2,3\}$ und $\mathcal{X}_2 = \{1,2,3,4\}$ seien. Basierend 
+auf der oben definierten WMF und den entsprechenden oben evaluierten marginalen 
+WMFen ergeben sich folgende bedingte WMFen für $p_{\xi_1|\xi_2 = x_2}$:
+\vspace{1mm}
+
 \renewcommand{\arraystretch}{1.4}
 \begin{center}
 \begin{tabular}{c|cccc}
@@ -588,30 +558,37 @@ $x_1=3$ & $\frac{0.0}{0.2}=0.0$ & $\frac{0.1}{0.3}=0.3\bar{3}$ & $\frac{0.1}{0.3
 \end{center}
 
 \vspace{2mm}
-\footnotesize
-Bemerkung
+Bemerkungen
+\vspace{-1mm}
 
-* Für jedes feste $x_2$ ist die bedingte WMF normiert:
-\begin{equation}
-\sum_{x_1=1}^3 p_{\xi_1|\xi_2=x_2}(x_1|x_2)=1
-\quad\mbox{für alle }x_2\in\mathcal{X}_2.
-\end{equation}
+* Für alle $x_2\in\mathcal{X}_2$ mit $p_{\xi_2}(x_2)>0$ gilt
+  \begin{equation}
+  \sum_{x_1=1}^{3}p_{\xi_1\mid\xi_2=x_2}(x_1\mid x_2)
+  =\sum_{x_1=1}^{3}\frac{p_\xi(x_1,x_2)}{p_{\xi_2}(x_2)}
+  =\frac{1}{p_{\xi_2}(x_2)}\sum_{x_1=1}^{3}p_\xi(x_1,x_2)
+  =\frac{p_{\xi_2}(x_2)}{p_{\xi_2}(x_2)}=1.
+  \end{equation}
+* Die Normierung entsteht durch Division jeder Spalte der gemeinsamen WMF
+  durch ihre Spaltensumme.
+* Die WMFen $p_{\xi_1,\xi_2}(x_1,x_2)$ und
+  $p_{\xi_1\mid\xi_2}(x_1\mid x_2)$ sind qualitativ identisch.
+* Bedingte Verteilungen sind also lediglich normalisierte gemeinsame Verteilungen.
+
 
 # Bedingte Verteilungen
+\small
 Beispiel (Bedingte Wahrscheinlichkeitsmassefunktionen)
 
 \vspace{2mm}
 
-\small
+\footnotesize
 \justifying
 
 Wir betrachten erneut den zweidimensionalen Zufallsvektor $\xi:= (\xi_1,\xi_2)$, der 
 Werte in $\mathcal{X} := \mathcal{X}_1 \times \mathcal{X}_2$ annimmt, wobei 
-$\mathcal{X}_1 := \{1,2,3\}$ und $\mathcal{X}_2 = \{1,2,3,4\}$ seien.
-
-Basierend auf der oben definierten WMF  und den entsprechenden oben evaluierten 
-marginalen WMFen ergeben sich folgende bedingte WMFen für
-$p_{\xi_2|\xi_1 = x_1}$:
+$\mathcal{X}_1 := \{1,2,3\}$ und $\mathcal{X}_2 = \{1,2,3,4\}$ seien. Basierend auf 
+der oben definierten WMF und den entsprechenden oben evaluierten marginalen WMFen 
+ergeben sich folgende bedingte WMFen für $p_{\xi_2|\xi_1 = x_1}$:
 \vspace{1mm}
 
 \renewcommand{\arraystretch}{1.4}
@@ -657,12 +634,22 @@ $p_{\xi_2|\xi_1 = 3}(x_2|x_1 = 3)$
 \end{center}
 
 \vspace{2mm}
-\footnotesize
 Bemerkungen
+\vspace{-1mm}
 
-* Man beachte, dass $\sum_{x_2 = 1}^4 p_{\xi_2|\xi_1 = x_1}(x_2|x_1) = 1$ für alle $x_1 \in \mathcal{X}_1$.
-* Man beachte die qualitative Ähnlichkeit der WMFen $p_{\xi_1,\xi_2}(x_1,x_2)$ und $p_{\xi_2|\xi_1}(x_2|x_1)$.
-* Bedingte Verteilungen sind (lediglich) normalisierte gemeinsame Verteilungen.
+* Für alle $x_1\in\mathcal{X}_1$ mit $p_{\xi_1}(x_1)>0$ gilt
+  \begin{equation}
+  \sum_{x_2=1}^{4}p_{\xi_2\mid\xi_1=x_1}(x_2\mid x_1)
+  =\sum_{x_2=1}^{4}\frac{p_\xi(x_1,x_2)}{p_{\xi_1}(x_1)}
+  =\frac{1}{p_{\xi_1}(x_1)}\sum_{x_2=1}^{4}p_\xi(x_1,x_2)
+  =\frac{p_{\xi_1}(x_1)}{p_{\xi_1}(x_1)}=1.
+  \end{equation}
+* Die Normierung entsteht durch Division jeder Zeile der gemeinsamen WMF
+  durch ihre Zeilensumme.
+* Die WMFen $p_{\xi_1,\xi_2}(x_1,x_2)$ und
+  $p_{\xi_2\mid\xi_1}(x_2\mid x_1)$ sind qualitativ identisch.
+* Bedingte Verteilungen sind also lediglich normalisierte gemeinsame Verteilungen.
+
 
 # Bedingte Verteilungen
 \footnotesize
@@ -694,12 +681,10 @@ Bemerkung
 
 # 
 \large
-\setstretch{2.2}
+\setstretch{2.7}
 \vfill
 
-Definition
-
-Multivariate Verteilungen
+Definition und multivariate Verteilungen
 
 Marginalverteilungen
 
@@ -714,7 +699,7 @@ Selbstkontrollfragen
 
 
 # Unabhängige Zufallsvariablen
-\small
+\footnotesize
 \begin{definition}[Unabhängige Zufallsvariablen]
 \justifying
 $(\Omega, \mathcal{A}, \mathbb{P})$ sei ein Wahrscheinlichkeitsraum und 
@@ -739,7 +724,7 @@ Bemerkungen
 
 
 # Unabhängige Zufallsvariablen
-\small
+\footnotesize
 \begin{theorem}[Unabhängigkeit und Faktorisierung der WMF/WDF]
 \justifying
 \normalfont
@@ -758,20 +743,19 @@ p_\xi(x_1,x_2) = p_{\xi_1}(x_1)p_{\xi_2}(x_2) \mbox{ für alle } (x_1,x_2) \in \
 \end{multline}
 \end{theorem}
 
-
 Bemerkungen
 
-\footnotesize
 * Wir verzichten auf einen Beweis.
 * Die Produkteigenschaft $p_\xi(x_1,x_2) = p_{\xi_1}(x_1)p_{\xi_2}(x_2)$ heißt auch \textit{Faktorisierung}.
 * Unabhängigkeit zweier ZVen entspricht der Faktorisierung ihrer gemeinsamen WMF/WDF.
 
 
 # Unabhängige Zufallsvariablen
+\small
 Beispiel (Unabhängige diskrete Zufallsvariablen)
 \vspace{2mm}
 
-\small
+\footnotesize
 
 Wir betrachten erneut den zweidimensionalen Zufallsvektor $\xi:= (\xi_1, \xi_2)$, 
 der Werte in $\{1,2,3\} \times \{1,2,3,4\}$ annimmt, und dessen gemeinsame und
@@ -798,6 +782,7 @@ sind die Zufallsvariablen $\xi_1$ und $\xi_2$ nicht unabhängig.
 
 # Unabhängige Zufallsvariablen
 
+\small
 Beispiel (Unabhängige diskrete Zufallsvariablen)
 \vspace{1mm}
 \footnotesize
@@ -859,7 +844,7 @@ der Unabhängigkeit von Ereignissen im Kontext elementarer Wahrscheinlichkeiten.
 
 
 # Unabhängige Zufallsvariablen
-\small
+\footnotesize
 \begin{definition}[$n$ unabhängige Zufallsvariablen]
 \justifying
 $\xi:= (\xi_1,...,\xi_n)$ sei ein $n$-dimensionaler Zufallsvektor mit Ergebnisraum 
@@ -878,14 +863,16 @@ p_\xi(x_1,...,x_n) = \prod_{i=1}^n p_{\xi_i}(x_i).
 \end{equation}
 \end{definition}
 
-Bemerkung
+Bemerkungen
 
-\footnotesize
+
 * Es handelt sich um eine direkte Generalisierung des zweidimensionalen Falls.
+* Für nicht betrachtete Komponenten wählen wir $S_i=\mathcal{X}_i$, Dann gilt $\{\xi_i\in S_i\}=\Omega$ und $\mathbb{P}(\xi_i\in S_i)=1$.
+* Damit ist die Unabhängigkeit aller Teilfamilien bereits in der Definition enthalten.
 
 
 # Unabhängige Zufallsvariablen
-\small
+\footnotesize
 \begin{definition}[Unabhängig und identisch verteilte Zufallsvariablen]
 \justifying
 $n$ Zufallsvariablen $\xi_1,...,\xi_n$ heißen \textit{unabhängig und identisch verteilt (u.i.v.)}, wenn
@@ -915,12 +902,10 @@ Bemerkungen
 
 # 
 \large
-\setstretch{2.2}
+\setstretch{2.7}
 \vfill
 
-Definition
-
-Multivariate Verteilungen
+Definition und multivariate Verteilungen
 
 Marginalverteilungen
 
