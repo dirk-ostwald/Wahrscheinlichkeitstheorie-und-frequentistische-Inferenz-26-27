@@ -186,6 +186,7 @@ Bemerkung
 
 
 # Erwartungswert
+\setstretch{1.2}
 \vspace{2mm}
 \small
 Beispiel (Erwartungswert und Mittelwert)
@@ -403,10 +404,7 @@ Bemerkung
 \justifying
 $\xi$ sei ein $n$-dimensionaler Zufallsvektor mit Komponenten $\xi_1,...,\xi_n$
 und Ergebnisraum $\mathcal{X} := \mathcal{X}_1 \times \cdots \times
-\mathcal{X}_n$.
-Die Komponenten besitzen endliche erste absolute Momente, also
-$\mathbb{E}(|\xi_i|) < \infty$ für $i = 1,...,n$.
-Weiterhin sei
+\mathcal{X}_n$. Weiterhin sei
 \begin{equation}
 f : \mathcal{X} \to \mathcal{Z}, x \mapsto f(x) := a_0 + \sum_{i=1}^n a_ix_i \mbox{ für }  a_0,...,a_n \in \mathbb{R}.
 \end{equation}
@@ -440,14 +438,56 @@ Es gilt
 &= a_0\sum_{x_1}\cdots\sum_{x_n}p(x_1,...,x_n) + \sum_{i=1}^n a_i\sum_{x_1}\cdots\sum_{x_n}x_i p(x_1,...,x_n) \\
 &= a_0 + \sum_{i=1}^n a_i\sum_{x_1}\cdots\sum_{x_n}x_i p(x_1,...,x_n) \\
 &= a_0 + \sum_{i=1}^n a_i\sum_{x_i}x_i\sum_{x_1}\cdots\sum_{x_{i-1}}\sum_{x_{i+1}}\cdots\sum_{x_n}p(x_1,...,x_n) \\
-&= a_0 + \sum_{i=1}^n a_i\sum_{x_i}x_i p_{\xi_i}(x_i) \\
+&= a_0 + \sum_{i=1}^n a_i\sum_{x_i}x_i p(x_i) \\
 &= a_0 + \sum_{i=1}^n a_i\mathbb{E}(\xi_i).
 \end{split}
 \end{equation}
 Für abzählbar unendliche und kontinuierliche Ergebnisräume folgt die Aussage
-unter den genannten Integrabilitätsvoraussetzungen mithilfe des Satzes von
-Fubini.
+mithilfe des Satzes von Fubini.
 $\hfill\Box$
+
+# Erwartungswert
+\footnotesize
+\vspace{2mm}
+\begin{theorem}[Linearität des Erwartungswerts]\label{thm:linearitaet-erwartungswert}
+\normalfont
+\justifying
+$\xi_1,\xi_2$ seien Zufallsvariablen und $a,b\in\mathbb{R}$. Dann gilt
+\begin{equation}
+\mathbb{E}(a\xi_1+b\xi_2)=a\mathbb{E}(\xi_1)+b\mathbb{E}(\xi_2) 
+\end{equation}
+und insbesondere gelten
+\vspace{1mm}
+
+\noindent (1) (Erwartungswerte von Konstanten)
+\begin{equation}
+\mathbb{E}(a)=a.
+\end{equation}
+\noindent (2) (Erwartungswerte bei Multiplikation mit Konstanten)
+\begin{equation}
+\mathbb{E}(a\xi_1)=a\mathbb{E}(\xi_1).
+\end{equation}
+\noindent (3) (Erwartungswerte von Summen und Differenzen)
+\begin{equation}
+\mathbb{E}(\xi_1\pm\xi_2)=\mathbb{E}(\xi_1)\pm\mathbb{E}(\xi_2).
+\end{equation}
+\noindent (4) (Erwartungswerte bei Addition von Konstanten)
+\begin{equation}
+\mathbb{E}(\xi_1+b)=\mathbb{E}(\xi_1)+b.
+\end{equation}
+\end{theorem}
+
+\vspace{-2mm}
+\underline{Beweis}
+\vspace{-1mm}
+
+Die allgemeine Aussage folgt aus dem
+\hyperref[thm:erwartungswert-linearkombination]{Theorem zur linear-affinen
+Kombination von Zufallsvariablen} mit $n=2$ und $a_0=0$. Für (1) setzt man
+dort $a_0=a$ und alle Koeffizienten der Zufallsvariablen gleich null.
+(2) folgt mit $b=0$ und (3) mit $a=1$ und $b=\pm1$. (4) folgt aus der
+Summenregel und (1).
+ 
 
 # Erwartungswert
 \footnotesize
@@ -456,9 +496,7 @@ $\hfill\Box$
 \justifying
 $\xi$ sei ein $n$-dimensionaler Zufallsvektor mit unabhängigen Komponenten
 $\xi_1,...,\xi_n$ und Ergebnisraum $\mathcal{X} := \mathcal{X}_1 \times \cdots
-\times \mathcal{X}_n$.
-Es gelte $\mathbb{E}(|\xi_i|) < \infty$ für $i = 1,...,n$.
-Weiterhin sei
+\times \mathcal{X}_n$. Weiterhin sei
 \begin{equation}
 f : \mathcal{X} \to \mathcal{Z}, x \mapsto f(x) := \prod_{i=1}^n x_i.
 \end{equation}
@@ -498,8 +536,7 @@ Weiterhin gilt also
 \end{split}
 \end{equation}
 Für abzählbar unendliche und kontinuierliche Ergebnisräume folgt die Aussage
-unter den genannten Integrabilitätsvoraussetzungen mithilfe des Satzes von
-Fubini.
+mithilfe des Satzes von Fubini.
 $\hfill\Box$
 
 
@@ -640,6 +677,75 @@ Bemerkungen
 * Wir verzichten auf Beweise.
 
 # Varianz und Standardabweichung
+\setstretch{1.2}
+\vspace{2mm}
+\small
+Beispiel (Varianz und empirische Varianz)
+
+\footnotesize
+Wir betrachten erneut eine diskrete Zufallsvariable $\xi$ mit Ergebnisraum
+$\{1,2,3\}$ und WMF
+\begin{equation}
+p(1)=\frac{1}{4},\qquad p(2)=\frac{1}{4},\qquad p(3)=\frac{1}{2}.
+\end{equation}
+Mit $\mathbb{E}(\xi)=\frac{9}{4}$ ergibt sich
+\begin{equation}
+\begin{aligned}
+\mathbb{V}(\xi)
+&=\sum_{x\in\{1,2,3\}}\left(x-\mathbb{E}(\xi)\right)^2p(x) \\
+&=\left(1-\frac{9}{4}\right)^2\frac{1}{4}+\left(2-\frac{9}{4}\right)^2\frac{1}{4}+\left(3-\frac{9}{4}\right)^2\frac{1}{2} \\
+&=\frac{11}{16}=0.6875.
+\end{aligned}
+\end{equation}
+Wir betrachten wieder $n=100$ unabhängige Realisierungen mit 27 Einsen,
+22 Zweien und 51 Dreien. Ihr Mittelwert ist $\bar{x}=2.24$. Ihre empirische
+Varianz ergibt sich zu
+\begin{equation}
+\begin{aligned}
+s^2
+&=\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar{x})^2 \\
+&=\frac{1}{99}\left(27(1-2.24)^2+22(2-2.24)^2+51(3-2.24)^2\right) \\
+&=\frac{72.24}{99}\approx0.7297.
+\end{aligned}
+\end{equation}
+
+
+# Varianz und Standardabweichung
+\setstretch{1.2}
+\vspace{2mm}
+\small
+Beispiel (Varianz und empirische Varianz, fortgesetzt)
+
+\footnotesize
+Schreiben wir die empirische Varianz mithilfe der relativen Häufigkeiten,
+so erhalten wir
+\begin{equation}
+\begin{aligned}
+s^2
+&=\frac{1}{99}\left(27(1-\bar{x})^2+22(2-\bar{x})^2+51(3-\bar{x})^2\right) \\
+&=\frac{100}{99}\left((1-\bar{x})^2\frac{27}{100}+(2-\bar{x})^2\frac{22}{100}+(3-\bar{x})^2\frac{51}{100}\right) \\
+&=\frac{100}{99}\sum_{x\in\{1,2,3\}}(x-\bar{x})^2\hat{p}(x).
+\end{aligned}
+\end{equation}
+Dabei verstehen wir die relativen Häufigkeiten
+\begin{equation}
+\hat{p}(1)=0.27\approx\frac{1}{4},\qquad
+\hat{p}(2)=0.22\approx\frac{1}{4},\qquad
+\hat{p}(3)=0.51\approx\frac{1}{2}
+\end{equation}
+wieder als Schätzungen der WMF-Werte. Außerdem gilt
+$\bar{x}=2.24\approx2.25=\mathbb{E}(\xi)$ und $\frac{100}{99}\approx1$.
+Damit fällt mit
+\begin{equation}
+s^2=\frac{n}{n-1}\sum_{x\in\{1,2,3\}}(x-\bar{x})^2\hat{p}(x)\approx\sum_{x\in\{1,2,3\}}\left(x-\mathbb{E}(\xi)\right)^2p(x)=\mathbb{V}(\xi)
+\end{equation}
+die formale Ähnlichkeit zwischen der Berechnung einer empirischen Varianz
+aus Realisierungen einer diskreten Zufallsvariable und der
+\hyperref[def:varianz-standardabweichung]{Definition der Varianz} einer
+solchen Zufallsvariable direkt ins Auge.
+
+
+# Varianz und Standardabweichung
 \footnotesize
 \begingroup
 \setbeamerfont{block title}{size=\normalsize}
@@ -721,7 +827,7 @@ s = \sqrt{\frac{25.36836}{9} \mbox{ m}^2} \approx 1.68 \mbox{ m}.
 \begin{theorem}[Nichtnegativität der Varianz]\label{thm:nichtnegativitaet-varianz}
 \normalfont
 \justifying
-$\xi$ sei eine Zufallsvariable mit endlichem zweiten Moment. Dann gilt
+$\xi$ sei eine Zufallsvariable. Dann gilt
 \begin{equation}
 \mathbb{V}(\xi) \ge 0.
 \end{equation}
@@ -746,7 +852,7 @@ $\hfill\Box$
 \begin{theorem}[Varianzverschiebungssatz]\label{thm:varianzverschiebungssatz}
 \normalfont
 \justifying
-$\xi$ sei eine Zufallsvariable mit endlichem zweiten Moment. Dann gilt
+$\xi$ sei eine Zufallsvariable. Dann gilt
 \begin{equation}
 \mathbb{V}(\xi) = \mathbb{E}\left(\xi^2 \right) - \mathbb{E}(\xi)^2.
 \end{equation}
@@ -754,19 +860,18 @@ $\xi$ sei eine Zufallsvariable mit endlichem zweiten Moment. Dann gilt
 
 \underline{Beweis}
 
-Mit der \hyperref[def:varianz-standardabweichung]{Definition der Varianz} und der
-\hyperref[thm:erwartungswert-linearkombination]{Linearität des Erwartungswerts}
-gilt
+Wir betrachten den Fall einer diskreten Zufallsvariable $\xi$ mit
+Ergebnisraum $\mathcal{X}$ und WMF $p$. Mit der
+\hyperref[def:varianz-standardabweichung]{Definition der Varianz} gilt
 \begin{equation}
 \begin{split}
 \mathbb{V}(\xi)
-& = \mathbb{E}\left((\xi - \mathbb{E}(\xi))^2\right) \\
-& = \mathbb{E}\left(\xi^2 - 2\xi\mathbb{E}(\xi) + \mathbb{E}(\xi)^2 \right) \\
-& = \mathbb{E}(\xi^2)
-    - 2\mathbb{E}(\xi)\mathbb{E}(\xi)
-    + \mathbb{E}\left(\mathbb{E}(\xi)^2\right)   \\
-& = \mathbb{E}(\xi^2) - 2\mathbb{E}(\xi)^2 + \mathbb{E}(\xi)^2  \\
-& = \mathbb{E}(\xi^2) - \mathbb{E}(\xi)^2.
+&= \sum_{x \in \mathcal{X}} (x - \mathbb{E}(\xi))^2 p(x) \\
+&= \sum_{x \in \mathcal{X}} \left(x^2 - 2x\mathbb{E}(\xi) + \mathbb{E}(\xi)^2\right)p(x) \\
+&= \sum_{x \in \mathcal{X}} x^2p(x) - 2\mathbb{E}(\xi)\sum_{x \in \mathcal{X}} xp(x) + \mathbb{E}(\xi)^2\sum_{x \in \mathcal{X}} p(x) \\
+&= \mathbb{E}(\xi^2) - 2\mathbb{E}(\xi)\mathbb{E}(\xi) + \mathbb{E}(\xi)^2 \\
+&= \mathbb{E}(\xi^2) - 2\mathbb{E}(\xi)^2 + \mathbb{E}(\xi)^2 \\
+&= \mathbb{E}(\xi^2) - \mathbb{E}(\xi)^2.
 \end{split}
 \end{equation}
 $\hfill\Box$
@@ -774,11 +879,11 @@ $\hfill\Box$
 # Varianz und Standardabweichung
 \footnotesize
 \begingroup
-\setbeamerfont{block title}{size=\footnotesize}
+\setbeamerfont{block title}{size=\small}
 \begin{theorem}[Varianz und Standardabweichung bei linear-affiner Transformation einer Zufallsvariable]\label{thm:varianz-transformation}
 \normalfont
 \justifying
-$\xi$ sei eine Zufallsvariable mit endlichem zweiten Moment und es sei
+$\xi$ sei eine Zufallsvariable und es sei
 \begin{equation}
 f: \mathcal{X} \to \mathcal{Z}, x \mapsto f(x) := ax + b \mbox{ für } a,b \in \mathbb{R}
 \end{equation}
@@ -793,20 +898,31 @@ und
 \end{theorem}
 \endgroup
 
+Bemerkung
+
+* Multiplikation einer Zufallsvariable mit $a \in \mathbb{R}$ verändert die
+  Varianz um den Faktor $a^2$.
+
+# Varianz und Standardabweichung
+\footnotesize
+
 \underline{Beweis}
 
-Mit der \hyperref[thm:erwartungswert-linearkombination]{Linearität des
+Mit der \hyperref[thm:linearitaet-erwartungswert]{Linearität des
 Erwartungswerts} gilt
 \begin{equation}
 \begin{split}
 \mathbb{V}(a\xi+b)
-&=\mathbb{E}\left((a\xi+b-a\mathbb{E}(\xi)-b)^2\right) \\
-&=\mathbb{E}\left(\left(a(\xi-\mathbb{E}(\xi))\right)^2\right) \\
-&=a^2\mathbb{E}\left((\xi-\mathbb{E}(\xi))^2\right)
- =a^2\mathbb{V}(\xi).
+& = \mathbb{E}\left((a\xi+b - \mathbb{E}(a\xi+b))^2\right) \\
+& = \mathbb{E}\left((a\xi+b - a\mathbb{E}(\xi) - b)^2\right) \\
+& = \mathbb{E}\left((a\xi - a\mathbb{E}(\xi))^2\right) \\
+& = \mathbb{E}\left(\left(a(\xi-\mathbb{E}(\xi))\right)^2\right) \\
+& = \mathbb{E}\left(a^2(\xi-\mathbb{E}(\xi))^2\right) \\
+& = a^2\mathbb{E}\left((\xi-\mathbb{E}(\xi))^2\right) \\
+& = a^2\mathbb{V}(\xi).
 \end{split}
 \end{equation}
-Wegen $\sqrt{a^2}=|a|$ folgt
+Wegen $\sqrt{a^2}=|a|$ folgt dann sofort
 \begin{equation}
 \mathbb{S}(a\xi+b)=\sqrt{a^2\mathbb{V}(\xi)}=|a|\mathbb{S}(\xi).
 \end{equation}
@@ -819,8 +935,7 @@ $\hfill\Box$
 \begin{theorem}[Varianz bei Linearkombination zweier unabhängiger Zufallsvariablen]\label{thm:varianz-unabhaengig}
 \normalfont
 \justifying
-$\xi_1$ und $\xi_2$ seien zwei unabhängige Zufallsvariablen mit endlichen
-zweiten Momenten und es seien $a_1,a_2 \in \mathbb{R}$.
+$\xi_1$ und $\xi_2$ seien zwei unabhängige Zufallsvariablen und es seien $a_1,a_2 \in \mathbb{R}$.
 Dann gilt
 \begin{equation}
 \mathbb{V}\left(a_1\xi_1 + a_2\xi_2\right) = a_1^2\mathbb{V}(\xi_1) + a_2^2\mathbb{V}(\xi_2).
@@ -828,29 +943,59 @@ Dann gilt
 \end{theorem}
 \endgroup
 
+Bemerkung
+
+* Bei unabhängigen Zufallsvariablen addieren sich die mit $a_i^2$ gewichteten
+  Varianzen.
+
+# Varianz und Standardabweichung
+\footnotesize
+
 \underline{Beweis}
 
-Setze $\mu_i:=\mathbb{E}(\xi_i)$ für $i=1,2$. Nach dem
-\hyperref[thm:erwartungswert-produkt]{Theorem zum Produkt unabhängiger
-Zufallsvariablen} gilt
+Durch Ausmultiplizieren, Umsortieren und Anwendung der
+\hyperref[thm:linearitaet-erwartungswert]{Linearität des Erwartungswerts}
+gilt die folgende Gleichungskette, wobei im vorletzten Schritt das
+\hyperref[thm:erwartungswert-produkt]{Theorem zum Erwartungswert des Produkts
+unabhängiger Zufallsvariablen} angewendet wird.
 \begin{equation}
-\mathbb{E}\left((\xi_1-\mu_1)(\xi_2-\mu_2)\right)
-=\mathbb{E}(\xi_1-\mu_1)\mathbb{E}(\xi_2-\mu_2)=0.
+\begin{aligned}
+&\mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right) \\
+&= \mathbb{E}\left(\xi_1\xi_2-\xi_1\mathbb{E}(\xi_2)-\mathbb{E}(\xi_1)\xi_2+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)\right) \\
+&= \mathbb{E}\left(\xi_1\xi_2-\mathbb{E}(\xi_2)\xi_1-\mathbb{E}(\xi_1)\xi_2+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)\right) \\
+&= \mathbb{E}(\xi_1\xi_2)-\mathbb{E}\left(\mathbb{E}(\xi_2)\xi_1\right)-\mathbb{E}\left(\mathbb{E}(\xi_1)\xi_2\right)+\mathbb{E}\left(\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)\right) \\
+&= \mathbb{E}(\xi_1\xi_2)-\mathbb{E}(\xi_2)\mathbb{E}(\xi_1)-\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2) \\
+&= \mathbb{E}(\xi_1\xi_2)-2\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2) \\
+&= \mathbb{E}(\xi_1\xi_2)-\mathbb{E}(\xi_1)\mathbb{E}(\xi_2) \\
+&= \mathbb{E}(\xi_1)\mathbb{E}(\xi_2)-\mathbb{E}(\xi_1)\mathbb{E}(\xi_2) \\
+&= 0.
+\end{aligned}
 \end{equation}
-Mit der \hyperref[thm:erwartungswert-linearkombination]{Linearität des
-Erwartungswerts} folgt
+
+# Varianz und Standardabweichung
+\footnotesize
+
+\underline{Beweis (fortgesetzt)}
+
+Mit der \hyperref[def:varianz-standardabweichung]{Definition der Varianz}, der
+\hyperref[thm:linearitaet-erwartungswert]{Linearität des Erwartungswerts}
+und dem Ergebnis des ersten Beweisteils gilt
 \begin{equation}
-\begin{split}
-\mathbb{V}(a_1\xi_1+a_2\xi_2)
-&=\mathbb{E}\left(\left(a_1(\xi_1-\mu_1)+a_2(\xi_2-\mu_2)\right)^2\right) \\
-&=a_1^2\mathbb{V}(\xi_1)
- +2a_1a_2\mathbb{E}\left((\xi_1-\mu_1)(\xi_2-\mu_2)\right)
- +a_2^2\mathbb{V}(\xi_2) \\
-&=a_1^2\mathbb{V}(\xi_1)+a_2^2\mathbb{V}(\xi_2).
-\end{split}
+\begin{aligned}
+&\mathbb{V}(a_1\xi_1+a_2\xi_2) \\
+&= \mathbb{E}\left((a_1\xi_1+a_2\xi_2-\mathbb{E}(a_1\xi_1+a_2\xi_2))^2\right) \\
+&= \mathbb{E}\left((a_1\xi_1+a_2\xi_2-a_1\mathbb{E}(\xi_1)-a_2\mathbb{E}(\xi_2))^2\right) \\
+&= \mathbb{E}\left((a_1\xi_1-a_1\mathbb{E}(\xi_1)+a_2\xi_2-a_2\mathbb{E}(\xi_2))^2\right) \\
+&= \mathbb{E}\left(\left(a_1(\xi_1-\mathbb{E}(\xi_1))+a_2(\xi_2-\mathbb{E}(\xi_2))\right)^2\right) \\
+&= \mathbb{E}\left(a_1^2(\xi_1-\mathbb{E}(\xi_1))^2+2a_1a_2(\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))+a_2^2(\xi_2-\mathbb{E}(\xi_2))^2\right) \\
+&= \mathbb{E}\left(a_1^2(\xi_1-\mathbb{E}(\xi_1))^2\right)+\mathbb{E}\left(2a_1a_2(\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right)+\mathbb{E}\left(a_2^2(\xi_2-\mathbb{E}(\xi_2))^2\right) \\
+&= a_1^2\mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))^2\right)+2a_1a_2\mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right)+a_2^2\mathbb{E}\left((\xi_2-\mathbb{E}(\xi_2))^2\right) \\
+&= a_1^2\mathbb{V}(\xi_1)+2a_1a_2\mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right)+a_2^2\mathbb{V}(\xi_2) \\
+&= a_1^2\mathbb{V}(\xi_1)+2a_1a_2\cdot0+a_2^2\mathbb{V}(\xi_2) \\
+&= a_1^2\mathbb{V}(\xi_1)+a_2^2\mathbb{V}(\xi_2).
+\end{aligned}
 \end{equation}
 $\hfill\Box$
-
 
 # 
 \setstretch{3}
@@ -873,8 +1018,7 @@ Selbstkontrollfragen
 \begin{definition}[Kovarianz und Korrelation zweier Zufallsvariablen]\label{def:kovarianz-korrelation}
 \normalfont
 \justifying
-$\xi_1$ und $\xi_2$ seien Zufallsvariablen mit endlichen zweiten Momenten.
-Ihre \textit{Kovarianz} ist definiert als
+$\xi_1$ und $\xi_2$ seien Zufallsvariablen. Dann ist ihre \textit{Kovarianz} definiert als
 \begin{equation}
 \mathbb{C}(\xi_1,\xi_2) :=
 \mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right).
@@ -967,7 +1111,7 @@ Bemerkung
 \begin{theorem}[Symmetrie von Kovarianz und Korrelation]\label{thm:symmetrie-kovarianz}
 \normalfont
 \justifying
-$\xi_1$ und $\xi_2$ seien zwei Zufallsvariablen mit endlichen zweiten Momenten.
+$\xi_1$ und $\xi_2$ seien zwei Zufallsvariablen.
 Für die Aussage zur Korrelation seien zudem $\mathbb{S}(\xi_1) > 0$ und
 $\mathbb{S}(\xi_2) > 0$ vorausgesetzt. Dann gelten
 \begin{equation}
@@ -1007,7 +1151,7 @@ $\hfill\Box$
 \begin{theorem}[Kovarianzverschiebungssatz]\label{thm:kovarianzverschiebungssatz}
 \normalfont
 \justifying
-$\xi_1$ und $\xi_2$ seien Zufallsvariablen mit endlichen zweiten Momenten.
+$\xi_1$ und $\xi_2$ seien Zufallsvariablen.
 Dann gilt
 \begin{equation}
 \mathbb{C}(\xi_1,\xi_2) = \mathbb{E}(\xi_1\xi_2) - \mathbb{E}(\xi_1)\mathbb{E}(\xi_2).
@@ -1042,7 +1186,7 @@ $\hfill\Box$
 \setbeamerfont{block title}{size=\normalsize}
 \begin{theorem}[Kovarianz und Korrelation bei linear-affinen Transformationen]\label{thm:kovarianz-transformation}
 \normalfont
-$\xi_1,\xi_2$ besitzen endliche zweite Momente. Für $a,b,c,d\in\mathbb{R}$ gilt
+$\xi_1,\xi_2$ seien Zufallsvariablen. Für $a,b,c,d\in\mathbb{R}$ gilt
 \begin{equation}
 \mathbb{C}(a\xi_1+b,c\xi_2+d)=ac\mathbb{C}(\xi_1,\xi_2).
 \end{equation}
@@ -1095,7 +1239,7 @@ Konstanten
 $a_0,a_1,...,a_n$ sowie $m$ Zufallsvariablen $\zeta_1,...,\zeta_m$ und $m + 1$
 reelle
 Konstanten $b_0,b_1,...,b_m$.
-Alle genannten Zufallsvariablen besitzen endliche zweite Momente. Dann gilt
+Dann gilt
 \begin{equation}
 \mathbb{C}\left(a_0 + \sum_{i=1}^n a_i \xi_i, b_0 + \sum_{j=1}^m b_j \zeta_j\right)
 = \sum_{i=1}^n \sum_{j=1}^m a_ib_j\mathbb{C}(\xi_i, \zeta_j).
@@ -1150,8 +1294,7 @@ Alle genannten Zufallsvariablen besitzen endliche zweite Momente. Dann gilt
 \begin{theorem}[Kovarianz bei paarweiser Addition von Zufallsvariablen]\label{thm:kovarianz-addition}
 \normalfont
 \justifying
-$\xi_1,\xi_2,\zeta_1,\zeta_2$ seien vier Zufallsvariablen mit endlichen zweiten
-Momenten. Dann gilt
+$\xi_1,\xi_2,\zeta_1,\zeta_2$ seien vier Zufallsvariablen. Dann gilt
 \begin{equation}
 \mathbb{C}(\xi_1 + \xi_2, \zeta_1 + \zeta_2)
 = \mathbb{C}(\xi_1,\zeta_1) + \mathbb{C}(\xi_1,\zeta_2) + \mathbb{C}(\xi_2,\zeta_1) + \mathbb{C}(\xi_2,\zeta_2).
@@ -1186,7 +1329,7 @@ $\hfill\Box$
 \justifying
 Gegeben seien $n$ Zufallsvariablen $\xi_1,...,\xi_n$ und $n+1$ reelle Konstanten
 $a_0,a_1,...,a_n$.
-Alle Zufallsvariablen besitzen endliche zweite Momente. Dann gilt
+Dann gilt
 \begin{equation}
 \mathbb{V}\left(a_0 + \sum_{i=1}^n a_i \xi_i \right)
 = \sum_{i=1}^n a_i^2 \mathbb{V}(\xi_i) + 2 \sum_{i=1}^{n-1}\sum_{j=i+1}^n a_ia_j\mathbb{C}(\xi_i,\xi_j).
@@ -1250,7 +1393,7 @@ Explizites Beispiel zur Doppelsumme der Kovarianzen für $n=3$
 \setbeamerfont{block title}{size=\normalsize}
 \begin{theorem}[Varianzen spezieller Linearkombinationen von Zufallsvariablen]\label{thm:varianzen-speziell}
 \normalfont
-$\xi$ und $\zeta$ seien Zufallsvariablen mit endlichen zweiten Momenten.
+$\xi$ und $\zeta$ seien Zufallsvariablen.
 Dann gelten
 \begin{equation}
 \mathbb{V}(\xi+\zeta)=\mathbb{V}(\xi)+\mathbb{V}(\zeta)+2\mathbb{C}(\xi,\zeta)
@@ -1326,7 +1469,7 @@ $\hfill\Box$
 Alternativ gilt ohne Rückgriff auf das
 \hyperref[thm:varianz-linearkombination]{Theorem zur Varianz einer
 Linearkombination}
-und mit der \hyperref[thm:erwartungswert-linearkombination]{Linearität des
+und mit der \hyperref[thm:linearitaet-erwartungswert]{Linearität des
 Erwartungswerts}, dass
 \begin{equation}
 \begin{split}
@@ -1353,7 +1496,7 @@ $\hfill\Box$
 \begin{theorem}[Korrelation und Unabhängigkeit von Zufallsvariablen]\label{thm:korrelation-unabhaengigkeit}
 \justifying
 \normalfont
-$\xi_1$ und $\xi_2$ seien Zufallsvariablen mit endlichen zweiten Momenten und
+$\xi_1$ und $\xi_2$ seien Zufallsvariablen mit
 $\mathbb{S}(\xi_1),\mathbb{S}(\xi_2)>0$. Dann gelten:
 \begin{enumerate}
 \item[(1)] Sind $\xi_1$ und $\xi_2$ unabhängig, so sind sie unkorreliert.
@@ -1551,7 +1694,7 @@ Kovarianz und Korrelation
 1. Geben Sie die Definition des Begriffs einer Stichprobe wieder.
 1. Geben Sie die Definition des Stichprobenmittels wieder.
 1. Erläutern Sie den Unterschied zwischen Erwartungswert und Stichprobenmittel.
-1. Geben Sie die drei Theoreme zu den Eigenschaften des Erwartungswerts wieder.
+1. Geben Sie die vier Theoreme zu den Eigenschaften des Erwartungswerts wieder.
 1. Geben Sie die Definition der Varianz und der Standardabweichung einer
    Zufallsvariable wieder.
 1. Geben Sie die Interpretation der Varianz einer Zufallsvariable wieder.
@@ -1587,33 +1730,34 @@ Zufallsvariable)} (Folie 5).
 (Stichprobenmittel)} (Folie 10).
 1. Siehe die Erwartungswert-Theoreme auf den Folien
    \hyperref[thm:erwartungswert-transformation]{13},
-   \hyperref[thm:erwartungswert-linearkombination]{16} und
-   \hyperref[thm:erwartungswert-produkt]{18}.
+   \hyperref[thm:erwartungswert-linearkombination]{16},
+   \hyperref[thm:linearitaet-erwartungswert]{18} und
+   \hyperref[thm:erwartungswert-produkt]{19}.
 1. Siehe \hyperref[def:varianz-standardabweichung]{Definition (Varianz und
-Standardabweichung)} (Folie 21).
+Standardabweichung)} (Folie 22).
 1. Siehe die Bemerkungen zur Varianz und zum Sinn der Standardabweichung, Folien
-   21 und 28.
+   22 und 31.
 1. Siehe Beweis zu Beispiel (Varianz einer Bernoulli-Zufallsvariable) (Folie
-   23).
+   24).
 1. Siehe \hyperref[thm:nichtnegativitaet-varianz]{Theorem (Nichtnegativität der
-Varianz)}, Folie 29.
+Varianz)}, Folie 32.
 1. Siehe Theorem
-(\hyperref[thm:varianzverschiebungssatz]{Varianzverschiebungssatz}) (Folie 30).
+(\hyperref[thm:varianzverschiebungssatz]{Varianzverschiebungssatz}) (Folie 33).
 1. Siehe das \hyperref[thm:varianz-transformation]{Theorem zu linear-affinen
-   Transformationen von Varianz und Standardabweichung}, Folie 31.
+   Transformationen von Varianz und Standardabweichung}, Folie 34.
 1. Siehe das \hyperref[thm:varianz-unabhaengig]{Theorem zur Varianz bei
-   Linearkombination zweier unabhängiger Zufallsvariablen}, Folie 32.
+   Linearkombination zweier unabhängiger Zufallsvariablen}, Folie 36.
 1. Siehe \hyperref[def:kovarianz-korrelation]{Definition (Kovarianz und
 Korrelation zweier Zufallsvariablen)} (Folie
-   34).
+   40).
 1. Siehe Theorem
 (\hyperref[thm:kovarianzverschiebungssatz]{Kovarianzverschiebungssatz}) (Folie
-38).
+44).
 1. Siehe \hyperref[thm:varianzen-speziell]{Theorem (Varianzen spezieller
 Linearkombinationen von Zufallsvariablen)}
-   (Folie 46).
+   (Folie 52).
 1. Siehe \hyperref[thm:korrelation-unabhaengigkeit]{Theorem (Korrelation und
 Unabhängigkeit von Zufallsvariablen)} (Folie
-   50).
+   56).
 1. Siehe \hyperref[thm:perfekte-korrelation]{Theorem (Korrelation bei
-   linear-affiner Abhängigkeit)} (Folie 53).
+   linear-affiner Abhängigkeit)} (Folie 59).
