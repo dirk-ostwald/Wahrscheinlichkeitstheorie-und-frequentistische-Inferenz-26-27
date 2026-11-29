@@ -812,7 +812,7 @@ Gesetze der großen Zahlen
 Selbstkontrollfragen
 \vfill
 
-# Zentrale Grenzwertsätze
+<!-- # Zentrale Grenzwertsätze
 Überblick
 \footnotesize
 
@@ -1028,7 +1028,7 @@ Bemerkungen
 * Die hier betrachtete Folgenkonvergenzart ist die sogenannte *Konvergenz in Verteilung*.
 * Für großes $n$ ergibt sich daraus die Normalapproximation $\sum_{i=1}^n \xi_i
 \stackrel{a}{\sim} N\left(\sum_{i=1}^n \mu_i, \sum_{i=1}^n
-\sigma_i^2\right)$.
+\sigma_i^2\right)$. -->
 
 
 #
