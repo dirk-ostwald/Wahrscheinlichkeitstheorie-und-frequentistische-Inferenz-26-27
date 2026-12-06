@@ -423,7 +423,7 @@ Bemerkung
 
 # Erwartungswert
 \footnotesize
-\underline{Beweis (linear-affine Kombination)}
+\underline{Beweis}
 
 Wir beweisen die Aussage für diskrete Zufallsvariablen mit endlichen
 Ergebnisräumen. Es genügen das Umordnen und Ausmultiplizieren endlicher
@@ -513,7 +513,7 @@ Bemerkung
 
 # Erwartungswert
 \footnotesize
-\underline{Beweis (Produkt unabhängiger Zufallsvariablen)}
+\underline{Beweis}
 
 Wir beweisen die Aussage für diskrete Zufallsvariablen mit endlichen
 Ergebnisräumen. Es genügen das Umordnen und Ausmultiplizieren endlicher
@@ -960,7 +960,7 @@ gilt die folgende Gleichungskette, wobei im vorletzten Schritt das
 unabhängiger Zufallsvariablen} angewendet wird.
 \begin{equation}
 \begin{aligned}
-&\mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right) \\
+\mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right)
 &= \mathbb{E}\left(\xi_1\xi_2-\xi_1\mathbb{E}(\xi_2)-\mathbb{E}(\xi_1)\xi_2+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)\right) \\
 &= \mathbb{E}\left(\xi_1\xi_2-\mathbb{E}(\xi_2)\xi_1-\mathbb{E}(\xi_1)\xi_2+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)\right) \\
 &= \mathbb{E}(\xi_1\xi_2)-\mathbb{E}\left(\mathbb{E}(\xi_2)\xi_1\right)-\mathbb{E}\left(\mathbb{E}(\xi_1)\xi_2\right)+\mathbb{E}\left(\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)\right) \\
@@ -975,14 +975,14 @@ unabhängiger Zufallsvariablen} angewendet wird.
 # Varianz und Standardabweichung
 \footnotesize
 
-\underline{Beweis (fortgesetzt)}
+\underline{Beweis (fortgeführt)}
 
 Mit der \hyperref[def:varianz-standardabweichung]{Definition der Varianz}, der
 \hyperref[thm:linearitaet-erwartungswert]{Linearität des Erwartungswerts}
 und dem Ergebnis des ersten Beweisteils gilt
 \begin{equation}
 \begin{aligned}
-&\mathbb{V}(a_1\xi_1+a_2\xi_2) \\
+\mathbb{V}(a_1\xi_1+a_2\xi_2)
 &= \mathbb{E}\left((a_1\xi_1+a_2\xi_2-\mathbb{E}(a_1\xi_1+a_2\xi_2))^2\right) \\
 &= \mathbb{E}\left((a_1\xi_1+a_2\xi_2-a_1\mathbb{E}(\xi_1)-a_2\mathbb{E}(\xi_2))^2\right) \\
 &= \mathbb{E}\left((a_1\xi_1-a_1\mathbb{E}(\xi_1)+a_2\xi_2-a_2\mathbb{E}(\xi_2))^2\right) \\
@@ -1013,6 +1013,7 @@ Selbstkontrollfragen
 
 # Kovarianz und Korrelation
 \footnotesize
+\vspace{2mm}
 \begingroup
 \setbeamerfont{block title}{size=\normalsize}
 \begin{definition}[Kovarianz und Korrelation zweier Zufallsvariablen]\label{def:kovarianz-korrelation}
@@ -1032,7 +1033,10 @@ und $\mathbb{S}(\xi_2) > 0$ ist definiert als
 \end{equation}
 \end{definition}
 \endgroup
+\vspace{-1mm}
 
+\begingroup
+\setstretch{1.2}
 Bemerkungen
 
 * Die Kovarianz einer Zufallsvariablen mit sich selbst ist ihre Varianz:
@@ -1051,6 +1055,8 @@ Bemerkungen
 * Diskret gilt $\mathbb{C}(\xi_1,\xi_2)=\mathbb{E}(f(\xi_1,\xi_2))
   =\sum_{x_1\in\mathcal{X}_1}\sum_{x_2\in\mathcal{X}_2}
   (x_1-\mu_1)(x_2-\mu_2)p(x_1,x_2)$.
+
+\endgroup
 
 # Kovarianz und Korrelation
 \footnotesize
@@ -1124,7 +1130,7 @@ $\mathbb{S}(\xi_2) > 0$ vorausgesetzt. Dann gelten
 
 
 \setstretch{1}
-\underline{Beweis (Symmetrie)}
+\underline{Beweis}
 
 Mit der Kommutativität der Multiplikation gilt zunächst
 \begin{equation}
@@ -1165,18 +1171,23 @@ Bemerkung
 \hyperref[thm:varianzverschiebungssatz]{Varianzverschiebungssatz}.
 
 
-\setstretch{1}
-\underline{Beweis (Kovarianzverschiebungssatz)}
+# Kovarianz und Korrelation
+\footnotesize
+\setstretch{1.4}
+\underline{Beweis}
 
-Mit der \hyperref[def:kovarianz-korrelation]{Definition der Kovarianz} gilt
+Mit der \hyperref[def:kovarianz-korrelation]{Definition der Kovarianz} und der
+\hyperref[thm:linearitaet-erwartungswert]{Linearität des Erwartungswerts} gilt
 \begin{equation}
-\begin{split}
+\begin{aligned}
 \mathbb{C}(\xi_1,\xi_2)
-& = \mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right) 															\\
-& = \mathbb{E}\left(\xi_1\xi_2-\xi_1\mathbb{E}(\xi_2)-\mathbb{E}(\xi_1)\xi_2+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)\right) 					\\
-& = \mathbb{E}(\xi_1\xi_2)-\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)-\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)		\\
-& = \mathbb{E}(\xi_1\xi_2)-\mathbb{E}(\xi_1)\mathbb{E}(\xi_2).
-\end{split}
+&=\mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right) \\
+&=\mathbb{E}\left(\xi_1\xi_2-\xi_1\mathbb{E}(\xi_2)-\mathbb{E}(\xi_1)\xi_2+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)\right) \\
+&=\mathbb{E}(\xi_1\xi_2)-\mathbb{E}\left(\xi_1\mathbb{E}(\xi_2)\right)-\mathbb{E}\left(\mathbb{E}(\xi_1)\xi_2\right)+\mathbb{E}\left(\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)\right) \\
+&=\mathbb{E}(\xi_1\xi_2)-\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)-\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2) \\
+&=\mathbb{E}(\xi_1\xi_2)-2\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2) \\
+&=\mathbb{E}(\xi_1\xi_2)-\mathbb{E}(\xi_1)\mathbb{E}(\xi_2).
+\end{aligned}
 \end{equation}
 $\hfill\Box$
 
@@ -1186,46 +1197,78 @@ $\hfill\Box$
 \setbeamerfont{block title}{size=\normalsize}
 \begin{theorem}[Kovarianz und Korrelation bei linear-affinen Transformationen]\label{thm:kovarianz-transformation}
 \normalfont
-$\xi_1,\xi_2$ seien Zufallsvariablen. Für $a,b,c,d\in\mathbb{R}$ gilt
+$\xi_1$ und $\xi_2$ seien Zufallsvariablen mit Ergebnisräumen $\mathcal{X}_1$
+und $\mathcal{X}_2$. Es seien
 \begin{equation}
-\mathbb{C}(a\xi_1+b,c\xi_2+d)=ac\mathbb{C}(\xi_1,\xi_2).
+\begin{aligned}
+f_1:\mathcal{X}_1\to\mathbb{R},\quad x_1&\mapsto f_1(x_1):=ax_1+b, \\
+f_2:\mathcal{X}_2\to\mathbb{R},\quad x_2&\mapsto f_2(x_2):=cx_2+d
+\end{aligned}
+\end{equation}
+für $a,b,c,d\in\mathbb{R}$ zwei linear-affine Funktionen. Dann gilt
+\begin{equation}
+\mathbb{C}(f_1(\xi_1),f_2(\xi_2))=\mathbb{C}(a\xi_1+b,c\xi_2+d)=ac\,\mathbb{C}(\xi_1,\xi_2).
 \end{equation}
 Für $a,c\neq0$ und $\mathbb{S}(\xi_1),\mathbb{S}(\xi_2)>0$ gilt außerdem
 \begin{equation}
-\rho(a\xi_1+b,c\xi_2+d)=\frac{ac}{|a||c|}\rho(\xi_1,\xi_2).
+\rho(f_1(\xi_1),f_2(\xi_2))=\rho(a\xi_1+b,c\xi_2+d)=\frac{ac}{|a||c|}\rho(\xi_1,\xi_2).
 \end{equation}
 \end{theorem}
 \endgroup
 
-Bemerkung
+Bemerkungen
 
-* Bei gleichnamigen Vorzeichen bleibt die Korrelation gleich, sonst wechselt ihr
-  Vorzeichen.
+* Linear-affine Transformationen skalieren die Kovarianz mit dem Faktor $ac$.
+* Bei positiven Skalierungen, etwa bei Einheitenänderungen, bleibt die
+  Korrelation unverändert.
+* Zum Beispiel gilt bei Umrechnung von m in cm für beide Variablen
+  \begin{equation}
+  \mathbb{C}(100\xi_1,100\xi_2)=10000\,\mathbb{C}(\xi_1,\xi_2).
+  \end{equation}
+* Für dieselbe Umrechnung gilt
+  $\rho(100\xi_1,100\xi_2)=\rho(\xi_1,\xi_2)$.
+* Bei gleichen Vorzeichen von $a,c$ bleibt die Korrelation gleich, sonst
+  wechselt ihr Vorzeichen.
 
 
-\setstretch{1}
-\underline{Beweis (Linear-affine Transformationen)}
+# Kovarianz und Korrelation
+\footnotesize
+\setstretch{1.4}
+\setlength{\jot}{0pt}
+\underline{Beweis}
 
-Mit $\mu_i:=\mathbb{E}(\xi_i)$ für $i=1,2$ gilt
+Mit der \hyperref[def:kovarianz-korrelation]{Definition der Kovarianz} und dem
+\hyperref[thm:linearitaet-erwartungswert]{Theorem zur Linearität des
+Erwartungswerts} gilt
 \begin{equation}
-\begin{split}
-\mathbb{C}(a\xi_1+b,c\xi_2+d)
-&=\mathbb{E}\left((a\xi_1+b-a\mu_1-b)(c\xi_2+d-c\mu_2-d)\right) \\
-&=\mathbb{E}\left(ac(\xi_1-\mu_1)(\xi_2-\mu_2)\right) \\
-&=ac\mathbb{C}(\xi_1,\xi_2).
-\end{split}
+\begin{aligned}
+\mathbb{C}(f_1(\xi_1),f_2(\xi_2))
+&=\mathbb{C}(a\xi_1+b,c\xi_2+d) \\
+&=\mathbb{E}\left((a\xi_1+b-\mathbb{E}(a\xi_1+b))(c\xi_2+d-\mathbb{E}(c\xi_2+d))\right) \\
+&=\mathbb{E}\left((a\xi_1+b-(a\mathbb{E}(\xi_1)+b))(c\xi_2+d-(c\mathbb{E}(\xi_2)+d))\right) \\
+&=\mathbb{E}\left((a\xi_1-a\mathbb{E}(\xi_1))(c\xi_2-c\mathbb{E}(\xi_2))\right) \\
+&=\mathbb{E}\left(a(\xi_1-\mathbb{E}(\xi_1))\,c(\xi_2-\mathbb{E}(\xi_2))\right) \\
+&=\mathbb{E}\left(ac(\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right) \\
+&=ac\,\mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right) \\
+&=ac\,\mathbb{C}(\xi_1,\xi_2).
+\end{aligned}
 \end{equation}
-Aus dem \hyperref[thm:varianz-transformation]{Theorem zur linear-affinen
-Transformation
-von Varianz und Standardabweichung} folgen
-$\mathbb{S}(a\xi_1+b)=|a|\mathbb{S}(\xi_1)$ und
-$\mathbb{S}(c\xi_2+d)=|c|\mathbb{S}(\xi_2)$. Damit gilt
+Mit der \hyperref[def:kovarianz-korrelation]{Definition der Korrelation}, dem
+gerade gezeigten Ergebnis und dem
+\hyperref[thm:varianz-transformation]{Theorem zur linear-affinen
+Transformation von Varianz und Standardabweichung} folgt
 \begin{equation}
-\rho(a\xi_1+b,c\xi_2+d)
-=\frac{ac\mathbb{C}(\xi_1,\xi_2)}{|a|\mathbb{S}(\xi_1)|c|\mathbb{S}(\xi_2)}
-=\frac{ac}{|a||c|}\rho(\xi_1,\xi_2).
+\begin{aligned}
+\rho(f_1(\xi_1),f_2(\xi_2))
+&=\rho(a\xi_1+b,c\xi_2+d) \\
+&=\frac{\mathbb{C}(a\xi_1+b,c\xi_2+d)}{\mathbb{S}(a\xi_1+b)\mathbb{S}(c\xi_2+d)} \\
+&=\frac{ac\,\mathbb{C}(\xi_1,\xi_2)}{|a|\mathbb{S}(\xi_1)|c|\mathbb{S}(\xi_2)} \\
+&=\frac{ac}{|a||c|}\frac{\mathbb{C}(\xi_1,\xi_2)}{\mathbb{S}(\xi_1)\mathbb{S}(\xi_2)} \\
+&=\frac{ac}{|a||c|}\rho(\xi_1,\xi_2).
+\end{aligned}
 \end{equation}
 $\hfill\Box$
+
 
 # Kovarianz und Korrelation
 \footnotesize
@@ -1234,15 +1277,22 @@ $\hfill\Box$
 \begin{theorem}[Kovarianz von Linearkombinationen von Zufallsvariablen]\label{thm:kovarianz-linearkombination}
 \normalfont
 \justifying
-Gegeben seien $n$ Zufallsvariablen  $\xi_1,...,\xi_n$  und $n+1$ reelle
-Konstanten
-$a_0,a_1,...,a_n$ sowie $m$ Zufallsvariablen $\zeta_1,...,\zeta_m$ und $m + 1$
-reelle
-Konstanten $b_0,b_1,...,b_m$.
-Dann gilt
+$\xi$ sei ein $n$-dimensionaler Zufallsvektor mit Komponenten
+$\xi_1,\ldots,\xi_n$ und Ergebnisraum
+$\mathcal{X}:=\mathcal{X}_1\times\cdots\times\mathcal{X}_n$. Weiterhin sei
+$\zeta$ ein $m$-dimensionaler Zufallsvektor mit Komponenten
+$\zeta_1,\ldots,\zeta_m$ und Ergebnisraum
+$\mathcal{Z}:=\mathcal{Z}_1\times\cdots\times\mathcal{Z}_m$. Es seien
 \begin{equation}
-\mathbb{C}\left(a_0 + \sum_{i=1}^n a_i \xi_i, b_0 + \sum_{j=1}^m b_j \zeta_j\right)
-= \sum_{i=1}^n \sum_{j=1}^m a_ib_j\mathbb{C}(\xi_i, \zeta_j).
+\begin{aligned}
+f_1:\mathcal{X}\to\mathbb{R},\quad x&\mapsto f_1(x):=a_0+\sum_{i=1}^{n}a_ix_i, \\
+f_2:\mathcal{Z}\to\mathbb{R},\quad z&\mapsto f_2(z):=b_0+\sum_{j=1}^{m}b_jz_j
+\end{aligned}
+\end{equation}
+für $a_0,\ldots,a_n,b_0,\ldots,b_m\in\mathbb{R}$ zwei linear-affine
+Funktionen. Dann gilt
+\begin{equation}
+\mathbb{C}(f_1(\xi),f_2(\zeta))=\mathbb{C}\left(a_0+\sum_{i=1}^{n}a_i\xi_i,\ b_0+\sum_{j=1}^{m}b_j\zeta_j\right)=\sum_{i=1}^{n}\sum_{j=1}^{m}a_ib_j\mathbb{C}(\xi_i,\zeta_j).
 \end{equation}
 \end{theorem}
 \endgroup
@@ -1252,10 +1302,16 @@ Dann gilt
 \footnotesize
 \setstretch{1}
 \underline{Beweis}
+
+Mit der \hyperref[def:kovarianz-korrelation]{Definition der Kovarianz}, dem
+\hyperref[thm:erwartungswert-linearkombination]{Theorem zum Erwartungswert bei
+linear-affiner Kombination} und der
+\hyperref[thm:linearitaet-erwartungswert]{Linearität des Erwartungswerts} gilt
 \tiny
+\setlength{\jot}{0pt}
 \begin{equation}
-\begin{split}
-& \mathbb{C}\left(a_0 + \sum_{i=1}^n a_i \xi_i, b_0 + \sum_{j=1}^m b_j \zeta_j \right) \\
+\begin{aligned}
+&\mathbb{C}(f_1(\xi),f_2(\zeta)) = \mathbb{C}\left(a_0 + \sum_{i=1}^n a_i \xi_i, b_0 + \sum_{j=1}^m b_j \zeta_j \right) \\
 & = \mathbb{E}\left(
 	\left(a_0 + \sum_{i=1}^n a_i \xi_i  - \mathbb{E}\left(a_0 + \sum_{i=1}^n a_i \xi_i\right)\right)
 	\left(b_0 + \sum_{j=1}^m b_j \zeta_j - \mathbb{E}\left(b_0 + \sum_{j=1}^m b_j \zeta_j \right)\right)
@@ -1283,8 +1339,8 @@ Dann gilt
 & =  \sum_{i=1}^n \sum_{j=1}^m a_ib_j \left(\mathbb{E}(\xi_i\zeta_j) -  2 \mathbb{E}(\xi_i)\mathbb{E}(\zeta_j) +\mathbb{E}(\xi_i)\mathbb{E}(\zeta_j)\right) \\
 & =  \sum_{i=1}^n \sum_{j=1}^m a_ib_j
      \mathbb{E}\left((\xi_i -  \mathbb{E}(\xi_i))(\zeta_j - \mathbb{E}(\zeta_j))\right) \\
-& = \sum_{i=1}^n \sum_{j=1}^m a_ib_j\mathbb{C}(\xi_i, \zeta_j)
-\end{split}
+& = \sum_{i=1}^n \sum_{j=1}^m a_ib_j\mathbb{C}(\xi_i, \zeta_j).
+\end{aligned}
 \end{equation}
 
 # Kovarianz und Korrelation
@@ -1304,7 +1360,7 @@ $\xi_1,\xi_2,\zeta_1,\zeta_2$ seien vier Zufallsvariablen. Dann gilt
 
 
 \setstretch{1}
-\underline{Beweis (Paarweise Addition)}
+\underline{Beweis}
 
 Es seien $n := 2, m := 2, a_0 = b_0 := 0$ und $a_i = b_i := 1$ für $i = 1,2$.
 Dann gilt mit dem \hyperref[thm:kovarianz-linearkombination]{Theorem zur
@@ -1327,37 +1383,49 @@ $\hfill\Box$
 \begin{theorem}[Varianz einer Linearkombination von Zufallsvariablen]\label{thm:varianz-linearkombination}
 \normalfont
 \justifying
-Gegeben seien $n$ Zufallsvariablen $\xi_1,...,\xi_n$ und $n+1$ reelle Konstanten
-$a_0,a_1,...,a_n$.
-Dann gilt
+$\xi$ sei ein $n$-dimensionaler Zufallsvektor mit Komponenten
+$\xi_1,\ldots,\xi_n$ und Ergebnisraum
+$\mathcal{X}:=\mathcal{X}_1\times\cdots\times\mathcal{X}_n$. Weiterhin sei
 \begin{equation}
-\mathbb{V}\left(a_0 + \sum_{i=1}^n a_i \xi_i \right)
-= \sum_{i=1}^n a_i^2 \mathbb{V}(\xi_i) + 2 \sum_{i=1}^{n-1}\sum_{j=i+1}^n a_ia_j\mathbb{C}(\xi_i,\xi_j).
+f:\mathcal{X}\to\mathbb{R},\quad x\mapsto f(x):=a_0+\sum_{i=1}^{n}a_ix_i\quad\mbox{für }a_0,\ldots,a_n\in\mathbb{R}
+\end{equation}
+eine linear-affine Funktion. Dann gilt
+\begin{equation}
+\mathbb{V}(f(\xi))=\mathbb{V}\left(a_0+\sum_{i=1}^{n}a_i\xi_i\right)=\sum_{i=1}^{n}a_i^2\mathbb{V}(\xi_i)+2\sum_{i=1}^{n-1}\sum_{j=i+1}^{n}a_ia_j\mathbb{C}(\xi_i,\xi_j).
 \end{equation}
 \end{theorem}
 \endgroup
 
 # Kovarianz und Korrelation
 \footnotesize
+\vspace{2mm}
 \setstretch{1}
 \underline{Beweis}
+\setlength{\abovedisplayskip}{0pt}
+\setlength{\belowdisplayskip}{0pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{0pt}
 
-Mit $\mathbb{V}(\xi)=\mathbb{C}(\xi,\xi)$ und dem
-\hyperref[thm:kovarianz-linearkombination]{Theorem zur
-Kovarianz von Linearkombinationen} gilt
+Mit der Identität von Varianz und Kovarianz einer Zufallsvariable mit sich
+selbst nach den Definitionen von
+\hyperref[def:varianz-standardabweichung]{Varianz} und
+\hyperref[def:kovarianz-korrelation]{Kovarianz} sowie dem
+\hyperref[thm:kovarianz-linearkombination]{Theorem zur Kovarianz von
+Linearkombinationen} gilt
 \begingroup
 \setlength{\jot}{0pt}
 \begin{equation}
-\begin{split}
-\mathbb{V}\left(a_0 + \sum_{i=1}^n a_i\xi_i\right)
+\begin{aligned}
+\mathbb{V}(f(\xi))
+& = \mathbb{V}\left(a_0 + \sum_{i=1}^n a_i\xi_i\right) \\
 & = \mathbb{C}\left(a_0 + \sum_{i=1}^n a_i\xi_i, a_0 + \sum_{i=1}^n a_i\xi_i\right) \\
 & = \mathbb{C}\left(a_0 + \sum_{i=1}^n a_i\xi_i, a_0 + \sum_{j=1}^n a_j \xi_j \right) \\
 & = \sum_{i=1}^n \sum_{j=1}^n a_ia_j \mathbb{C}(\xi_i,\xi_j) \\
 & = \sum_{i=1}^n\sum_{\substack{j=1 \\ j = i}}^n a_ia_j \mathbb{C}(\xi_i,\xi_j)  + \sum_{i=1}^n \sum_{\substack{j=1 \\ j \neq i}}^n a_ia_j \mathbb{C}(\xi_i,\xi_j) \\
 & = \sum_{i=1}^n a_i a_i\mathbb{C}(\xi_i,\xi_i)  + \sum_{i=1}^n \sum_{\substack{j=1 \\ j \neq i}}^n a_ia_j \mathbb{C}(\xi_i,\xi_j) \\
 & = \sum_{i=1}^n a_i^2\mathbb{V}(\xi_i)  + \sum_{i=1}^n \sum_{\substack{j=1 \\ j \neq i}}^n a_ia_j \mathbb{C}(\xi_i,\xi_j) \\
-& = \sum_{i=1}^n a_i^2\mathbb{V}(\xi_i)  + 2 \sum_{i=1}^{n-1}\sum_{j=i+1}^na_ia_j \mathbb{C}(\xi_i,\xi_j),
-\end{split}
+& = \sum_{i=1}^n a_i^2\mathbb{V}(\xi_i)  + 2 \sum_{i=1}^{n-1}\sum_{j=i+1}^na_ia_j \mathbb{C}(\xi_i,\xi_j).
+\end{aligned}
 \end{equation}
 \endgroup
 In der Doppelsumme trennen wir die Terme mit $i=j$ von denen mit $i\neq j$.
@@ -1366,6 +1434,9 @@ Für die letzte Gleichheit nutzen wir die
 \begin{equation}
 a_ia_j\mathbb{C}(\xi_i,\xi_j)=a_ja_i\mathbb{C}(\xi_j,\xi_i).
 \end{equation}
+Jedes Paar mit verschiedenen Indizes tritt somit zweimal mit demselben
+Wert auf. Es genügt daher, über $i<j$ zu summieren und die Summe zu
+verdoppeln.
 
 # Kovarianz und Korrelation
 \footnotesize
@@ -1414,7 +1485,7 @@ Bemerkung
 # Kovarianz und Korrelation
 \vspace{2mm}
 \footnotesize
-\underline{Beweis (Varianz einer Summe)}
+\underline{Beweis}
 
 Es seien $n := 2$, $\xi_1 := \xi$, $\xi_2 := \zeta$, $a_0 := 0$, $a_1 := 1$ und
 $a_2 := 1$. Dann gilt mit dem \hyperref[thm:varianz-linearkombination]{Theorem
@@ -1438,7 +1509,7 @@ zur Varianz einer Linearkombination}
 # Kovarianz und Korrelation
 \footnotesize
 \setstretch{1}
-\underline{Beweis (Varianz einer Differenz)}
+\underline{Beweis}
 
 Es seien nun $n := 2$, $\xi_1 := \xi$, $\xi_2 := \zeta$, $a_0 := 0$, $a_1 := 1$
 und $a_2 := -1$. Dann gilt mit dem
@@ -1464,7 +1535,7 @@ $\hfill\Box$
 # Kovarianz und Korrelation
 \footnotesize
 \setstretch{1}
-\underline{Alternativer Beweis (Summe und Differenz)}
+\underline{Beweis}
 
 Alternativ gilt ohne Rückgriff auf das
 \hyperref[thm:varianz-linearkombination]{Theorem zur Varianz einer
@@ -1508,7 +1579,7 @@ notwendigerweise unabhängig.
 
 \footnotesize
 \underline{Beweis}
-\vspace{1mm}
+\vspace{-1mm}
 
 \noindent (1) Wir zeigen zunächst, dass aus der Unabhängigkeit von $\xi_1$ und $\xi_2$ 
 $\mathbb{C}(\xi_1,\xi_2) = 0$ folgt. Hierzu halten wir zunächst fest, dass für 
@@ -1539,7 +1610,7 @@ von abhängigen Zufallsvariablen $\xi_1$ und $\xi_2$ null sein kann. Zu diesem Z
 betrachten wir den Fall zweier diskreter Zufallsvariablen $\xi_1$ und $\xi_2$ mit 
 Ergebnisräumen $\mathcal{X}_1 = \{-1,0,1\}$ und $\mathcal{X}_2 = \{0,1\}$,
 marginaler WMF von
-$\xi_1$ gegeben durch $p_{\xi_1}(x_1) := \frac{1}{3}$ für alle  $x_1 \in
+$\xi_1$ gegeben durch $p(x_1) := \frac{1}{3}$ für alle  $x_1 \in
 \mathcal{X}_1$ und
 der Definition von
 \begin{equation}
@@ -1549,27 +1620,27 @@ Die Definition von $\xi_2$ impliziert dann die folgende bedingte WMF
 \center
 \renewcommand{\arraystretch}{1}
 \begin{tabular}{c|ccc}
-$p_{\xi_2|\xi_1}(x_2|x_1)$	& 	$x_1 = -1$ 	& 	$x_1 = 0$ 	& 	$x_1 = 1$ 	\\\hline
+$p(x_2|x_1)$	& 	$x_1 = -1$ 	& 	$x_1 = 0$ 	& 	$x_1 = 1$ 	\\\hline
 $x_2 = 0$				&	$0$			&	$1$			&	$0$			\\
 $x_2 = 1$				&	$1$			&	$0$			&	$1$			\\
 \end{tabular}
 \vspace{1mm}
 \flushleft
-Die marginale WMF $p_{\xi_1}$ und die bedingte WMF $p_{\xi_2|\xi_1}$ implizieren dann
-die gemeinsame WMF
+Die marginale WMF $p(x_1)$ und die bedingte WMF
+$p(x_2|x_1)$ implizieren dann die gemeinsame WMF
 \center
 \renewcommand{\arraystretch}{1.1}
 \begin{tabular}{c|ccc|c}
-$p_{\xi_1,\xi_2}(x_1,x_2)$		& 	$x_1 = -1$ 	& 	$x_1 = 0$ 	& 	$x_1 = 1$ & $p_{\xi_2}(x_2)$		\\\hline
+$p(x_1,x_2)$		& 	$x_1 = -1$ 	& 	$x_1 = 0$ 	& 	$x_1 = 1$ & $p(x_2)$		\\\hline
 $x_2 = 0$			&	$0$			&	$1/3$		&	$0$		& $1/3$				\\
 $x_2 = 1$			&	$1/3$		&	$0$			&	$1/3$	& $2/3$				\\\hline
-$p_{\xi_1}(x_1)$ 			&  	$1/3$	 	&  	$1/3$	 	&  	$1/3$
+$p(x_1)$ 			&  	$1/3$	 	&  	$1/3$	 	&  	$1/3$
 \end{tabular}
 \vspace{1mm}
 \flushleft
 Es gilt also zum Beispiel
 \begin{equation}
-p_{\xi_1,\xi_2}(-1,0) = 0 \neq \frac{1}{9} = \frac{1}{3} \cdot \frac{1}{3} = p_{\xi_1}(-1)p_{\xi_2}(0).
+p(-1,0) = 0 \neq \frac{1}{9} = \frac{1}{3} \cdot \frac{1}{3} = p(-1)p(0).
 \end{equation}
 Die gemeinsame WMF von $\xi_1$ und $\xi_2$ faktorisiert also nicht und $\xi_1$
 und $\xi_2$ sind nicht unabhängig.
@@ -1583,7 +1654,7 @@ und $\xi_2$ sind nicht unabhängig.
 Allerdings folgt mit 
 \begin{equation}
 \mathbb{E}(\xi_1)
-= \sum_{x_1 \in \mathcal{X}_1} x_1 p_{\xi_1}(x_1)
+= \sum_{x_1 \in \mathcal{X}_1} x_1 p(x_1)
 = -1 \cdot \frac{1}{3} + 0\cdot \frac{1}{3} + 1\cdot\frac{1}{3}
 = 0
 \end{equation}
@@ -1592,8 +1663,8 @@ und
 \mathbb{E}(\xi_1\xi_2)
 = \mathbb{E}(\xi_1\xi_1^2)
 = \mathbb{E}(\xi_1^3)
-= \sum_{x_1 \in \mathcal{X}_1} x_1^3 p_{\xi_1}(x_1)
-= -1^3 \cdot \frac{1}{3} + 0^3\cdot \frac{1}{3} + 1^3\cdot\frac{1}{3}
+= \sum_{x_1 \in \mathcal{X}_1} x_1^3 p(x_1)
+= (-1)^3 \cdot \frac{1}{3} + 0^3\cdot \frac{1}{3} + 1^3\cdot\frac{1}{3}
 = 0, 
 \end{equation}
 sowie dem \hyperref[thm:kovarianzverschiebungssatz]{Kovarianzverschiebungssatz}, dass
@@ -1755,9 +1826,9 @@ Korrelation zweier Zufallsvariablen)} (Folie
 44).
 1. Siehe \hyperref[thm:varianzen-speziell]{Theorem (Varianzen spezieller
 Linearkombinationen von Zufallsvariablen)}
-   (Folie 52).
+   (Folie 54).
 1. Siehe \hyperref[thm:korrelation-unabhaengigkeit]{Theorem (Korrelation und
 Unabhängigkeit von Zufallsvariablen)} (Folie
-   56).
+   58).
 1. Siehe \hyperref[thm:perfekte-korrelation]{Theorem (Korrelation bei
-   linear-affiner Abhängigkeit)} (Folie 59).
+   linear-affiner Abhängigkeit)} (Folie 61).

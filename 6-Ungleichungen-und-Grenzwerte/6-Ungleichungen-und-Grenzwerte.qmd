@@ -140,14 +140,15 @@ Beispiel ($\xi \sim G(\alpha,\beta)$)
 ```{r, eval = F, echo = F}
 # model formulation
 x_min   = 0.01                                                                  # minimum x-value
-x_max   = 25                                                                    # maximum x-value
+x_max   = 30                                                                    # maximum x-value
 x_res   = 1e3                                                                   # x space resolution
 x       = seq(x_min,x_max,len = x_res)                                          # x space
 n       = 10                                                                    # df of a chi^2 variable
 shape   = n/2                                                                   # shape parameter
 scale   = 2                                                                     # scale parameters
 E_x     = shape*scale                                                           # expected value
-miq     = cbind(matrix(1-pgamma(x,shape=shape,scale=scale)), matrix(E_x/x))     # \mathbb{P}(\xi \ge x), \mathbb{E}(\xi)/x
+x_markov = seq(x_min,30,len = x_res)                                            # Markov x space
+miq     = cbind(matrix(1-pgamma(x_markov,shape=shape,scale=scale)), matrix(E_x/x_markov))     # \mathbb{P}(\xi \ge x), \mathbb{E}(\xi)/x
 
 # figure
 library(latex2exp)
@@ -174,25 +175,27 @@ type         = "l",
 lwd          =  2,                                                        
 col          = 'Black',                                                    
 ylab         = " ",                                                       
-xlab         = "x",                                                       
+xlab         = "x",
+xlim         = c(0,30),                                                       
 ylim         = c(-.01,1.01),                                              
 main         = "P(x)")                                                   
 
 # Markov inequality
 matplot(
-x,                                                                        
+x_markov,                                                                        
 miq,                                                                     
 type        = "l",                                                        
 lty         = 1,                                                          
 lwd         =  2,                                                        
 col         = c("black","gray70"),                                         
 ylab        = " ",                                                       
-xlim        = c(0,10),                                                    
+xlim        = c(0,30),
+ xlab       = "x",                                                    
 ylim        = c(-.1,5),                                                   
 main        = "Markov-Ungleichung")                                        
 
 legend(
-4,                                                                        
+12,                                                                        
 5,                                                                       
 c("1 - P(x)",TeX("$E(\\xi)/x$")),
 cex         = .9,                                                         
@@ -236,9 +239,10 @@ Es sei  $\zeta := (\xi - \mathbb{E}(\xi))^2$. Dann gilt mit Markov-Ungleichung
 \le \frac{\mathbb{V}(\xi)}{x^2},
 \end{split}
 \end{align}
-wobei die zweite Äquivalenz aus dem
-[Theorem „Quadrate und Beträge“](https://dirk-ostwald.github.io/_part_1/103-Summen-Produkte-Potenzen.html#thm-quadrate-und-betraege)
-mit $a:=\xi-\mathbb{E}(\xi)$ und $b:=x>0$ folgt.
+wobei die zweite Äquivalenz durch Negation der im Beweis zu
+[Theorem 1.2 (Quadrate positiver Zahlen)](https://github.com/dirk-ostwald/Mathematische-Grundlagen-26-27/blob/main/Vorlesungsskript/_book/Mathematische-Grundlagen-2027.pdf)
+gezeigten Äquivalenz mit $a:=|\xi-\mathbb{E}(\xi)|>0$ und $b:=x>0$ folgt.
+Für $a=0$ sind beide Ereignisse leer.
 
 $\hfill$ $\Box$
 
@@ -253,13 +257,13 @@ Bemerkungen
 * Die Schranke gilt unabhängig von der genauen Form der Verteilung.
 * Für $0<\mathbb{V}(\xi) < \infty$ gelten beispielsweise
 \begin{equation}
-\mathbb{P}(|\xi - \mathbb{E}(\xi)| \ge 2\sqrt{\mathbb{V}(\xi)}) 
+\mathbb{P}\left(|\xi - \mathbb{E}(\xi)| \ge 2\sqrt{\mathbb{V}(\xi)}\right) 
 \le 
 \frac{\mathbb{V}(\xi)}{\left(2\sqrt{\mathbb{V}(\xi)}\right)^2} 
 = \frac{1}{4} 
 \end{equation}
 \begin{equation}
-\mathbb{P}(|\xi - \mathbb{E}(\xi)| \ge 3\sqrt{\mathbb{V}(\xi)}) 
+\mathbb{P}\left(|\xi - \mathbb{E}(\xi)| \ge 3\sqrt{\mathbb{V}(\xi)}\right) 
 \le \frac{\mathbb{V}(\xi)}{\left(3\sqrt{\mathbb{V}(\xi)}\right)^2} 
 = \frac{1}{9} 
 \end{equation}
@@ -298,8 +302,6 @@ Dann gilt
 \footnotesize
 Bemerkungen
 
-* Analog gilt für Vektoren $x,y \in \mathbb{R}^n$, dass
-  $\langle x,y \rangle^2 \le \Vert x \Vert^2 \cdot \Vert y \Vert^2$.
 * Die Korrelationsungleichung ist eine direkte Konsequenz der
   Cauchy-Schwarz-Ungleichung.
 
@@ -309,48 +311,42 @@ Bemerkungen
 \footnotesize
 \underline{Beweis}
 
-Falls $\mathbb{E}(\xi_2^2)=0$, gilt $\xi_2 = 0$ mit Wahrscheinlichkeit $1$,
-denn $\xi_2^2$ ist nichtnegativ und für jedes $\varepsilon>0$ liefert die
-Markov-Ungleichung in diesem Fall
-\begin{equation}
-\mathbb{P}(|\xi_2|\ge\varepsilon)
-=\mathbb{P}(\xi_2^2\ge\varepsilon^2)
-\le \frac{\mathbb{E}(\xi_2^2)}{\varepsilon^2}
-=0.
-\end{equation}
-Andernfalls setzen wir
-\begin{equation}
-a:=\frac{\mathbb{E}(\xi_1\xi_2)}{\mathbb{E}(\xi_2^2)}.
-\end{equation}
-Weil Quadrate nichtnegativ sind, folgt
+Es sei $\mathbb{E}(\xi_2^2)>0$. Weil Quadrate nichtnegativ sind, folgt
 \begin{equation}
 \begin{aligned}
 0
-& 
-\le 
-\mathbb{E}\bigl((\xi_1-a\xi_2)^2\bigr)
+&\le \mathbb{E}\left(\left(\xi_1-
+\frac{\mathbb{E}(\xi_1\xi_2)}{\mathbb{E}(\xi_2^2)}\xi_2\right)^2\right)
 \\
-& 
-= \mathbb{E}(\xi_1^2)-2a\,\mathbb{E}(\xi_1\xi_2) +a^2\mathbb{E}(\xi_2^2)
+&= \mathbb{E}(\xi_1^2)
+-2\frac{\mathbb{E}(\xi_1\xi_2)}{\mathbb{E}(\xi_2^2)}\mathbb{E}(\xi_1\xi_2)
++\frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)^2}\mathbb{E}(\xi_2^2)
 \\
-& 
-= \mathbb{E}(\xi_1^2)-2\frac{\mathbb{E}(\xi_1\xi_2)}{\mathbb{E}(\xi_2^2)}\mathbb{E}(\xi_1\xi_2) + \frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)^2}\mathbb{E}(\xi_2^2)
+&= \mathbb{E}(\xi_1^2)
+-2\frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)}
++\frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)}
 \\
-& 
-= \mathbb{E}(\xi_1^2)-2\frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)} + \frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)} 
-\\
-&
-= \mathbb{E}(\xi_1^2)- \frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)},
+&= \mathbb{E}(\xi_1^2)
+-\frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)},
 \end{aligned}
 \end{equation}
-und damit mit $\mathbb{E}(\xi_2^2) > 0$
+und damit mit $\mathbb{E}(\xi_2^2)>0$
 \begin{equation}
-\frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)} \le \mathbb{E}(\xi_1^2)
-\Leftrightarrow 
+\frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)}
+\le \mathbb{E}(\xi_1^2)
+\Leftrightarrow
 \mathbb{E}(\xi_1\xi_2)^2
 \le \mathbb{E}(\xi_1^2)\,\mathbb{E}(\xi_2^2).
 \end{equation}
-
+Falls $\mathbb{E}(\xi_2^2)=0$, gilt $\xi_2=0$ mit Wahrscheinlichkeit $1$,
+denn $\xi_2^2$ ist nichtnegativ und für jedes $\varepsilon>0$ liefert die
+Markov-Ungleichung
+\begin{equation}
+\mathbb{P}(|\xi_2|\ge\varepsilon)
+=\mathbb{P}(\xi_2^2\ge\varepsilon^2)
+\le \frac{\mathbb{E}(\xi_2^2)}{\varepsilon^2}=0.
+\end{equation}
+Damit sind beide Seiten der Cauchy-Schwarz-Ungleichung gleich $0$.
 
 # Erwartungswertungleichungen
 \small
@@ -703,6 +699,7 @@ als Funktionen von $n$ und $\epsilon$.
 
 ```{r, eval = F, echo = F}
 # model formulation
+set.seed(0)                                                                    # reproducible simulations
 s_max   = 100                                                                   # number of simulations
 s_all   = 1:s_max                                                               # simulation index vector
 n_max   = 200                                                                   # maximal n number of variables
@@ -725,7 +722,7 @@ P_hat       = cbind(matrix(colMeans(abs(X_bar) > epsilon[1])),
 
 # figure
 library(latex2exp)
-pdf(file = "./6-Abbildungen/wtfi-6-schwaches-gesetz.pdf", width = 10, height =5)                                                                   
+cairo_pdf(file = "./6-Abbildungen/wtfi-6-schwaches-gesetz.pdf", width = 10, height =5)                                                                   
 par(                                                                  
 family     = "sans",                                                  
 mfcol      = c(1,2),                                                  
@@ -775,7 +772,7 @@ ylab        = " ",
 xlim        = c(0,n_max),                                                 
 ylim        = c(-.01,1),                                                  
 xlab        = "n",                                                        
-main        = "Wahrscheinlichkeitsschätzungen")                            
+main        = "Wahrscheinlichkeitssch\u00e4tzungen")                            
 legend(
 100,                                                                        
 1.00,                                                                      
@@ -1053,7 +1050,6 @@ Zentrale Grenzwertsätze
 1. Geben Sie die Chebyshev-Ungleichung wieder.
 1. Geben Sie die Cauchy-Schwarz-Ungleichung wieder.
 1. Geben Sie die Korrelationsungleichung wieder.
-1. Geben Sie die Jensensche Ungleichung wieder.
 1. Geben Sie das Schwache Gesetz der großen Zahlen wieder.
 1. Erläutern Sie den Zentralen Grenzwertsatz nach Lindeberg und Lévy.
 1. Warum sind die Zentralen Grenzwertsätze für die probabilistische Modellbildung wichtig?
@@ -1065,7 +1061,6 @@ Zentrale Grenzwertsätze
 1. Siehe Theorem (Chebyshev-Ungleichung).
 1. Siehe Theorem (Cauchy-Schwarz-Ungleichung).
 1. Siehe Theorem (Korrelationsungleichung).
-1. Siehe Theorem (Jensensche Ungleichung).
 1. Siehe Theorem (Schwaches Gesetz der großen Zahlen).
 1. Der Zentrale Grenzwertsatz nach Lindeberg und Lévy besagt, dass die
 standardisierte
