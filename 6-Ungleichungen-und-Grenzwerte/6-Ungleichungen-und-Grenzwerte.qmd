@@ -809,39 +809,209 @@ Gesetze der großen Zahlen
 Selbstkontrollfragen
 \vfill
 
-<!-- # Zentrale Grenzwertsätze
+# Zentrale Grenzwertsätze
 Überblick
 \footnotesize
 
-* \justifying Die Zentralen Grenzwertsätze besagen, dass die Summe von unabhängigen
-Zufallsvariablen mit Erwartungswert 0 asymptotisch, d.h. für unendlich viele
-Zufallsvariablen, normalverteilt mit Erwartungswertparameter 0 ist.
+* \addtolength{\itemsep}{2mm}\justifying Unter geeigneten Voraussetzungen
+  konvergieren die KVFs zentrierter und standardisierter Summen unabhängiger
+  Zufallsvariablen bei wachsender Summandenzahl gegen die KVF von $N(0,1)$.
+  Daraus folgen Normalapproximationen für Summen und Mittelwerte, auch bei
+  nichtnormalverteilten Summanden.
 
-* Modelliert man eine Datenvariable $y$ also als Summe eines deterministischen
-Einflusses $\mu$ und der Summe
-\begin{equation}
-\varepsilon := \sum_{i=1}^n \xi_i
-\end{equation}
-einer Vielzahl von unabhängigen Zufallsvariablen $\xi_i, i = 1,...,n$, welche
-unbekannte Störeinflüsse beschreiben, so ist für großes $n$ die Annahme
+* In statistischen Modellen tritt eine Normalverteilungsannahme beispielsweise
+  in der Form
 \begin{equation}\label{eq:stat_model}
-y = \mu + \varepsilon \mbox{ mit } \varepsilon \sim N(0,\sigma^2)
+y = \mu + \varepsilon \quad\mbox{mit}\quad \varepsilon \sim N(0,\sigma^2)
 \end{equation}
-also mathematisch gerechtfertigt. 
+auf. Dabei beschreibt $\mu$ einen deterministischen Einfluss und $\varepsilon$
+einen zufälligen Fehler.
 
-* Wie wir später sehen werden, liegt die Annahme in Gleichung \eqref{eq:stat_model} 
-vielen probabilistischen Modellen zugrunde.
+* Es gibt verschiedene Zentrale Grenzwertsätze. Die Form nach
+  *de Moivre und Laplace* betrifft Binomialvariablen mit fester
+  Erfolgswahrscheinlichkeit. *Lindeberg und Lévy* setzen unabhängig und
+  identisch verteilte Zufallsvariablen mit endlicher, positiver Varianz voraus.
+  *Liapounov* erlaubt bei unabhängigen Summanden unterschiedliche Verteilungen
+  und verlangt eine zusätzliche Momentenbedingung.
 
-* In der "Lindeberg und Lévy" Form des Zentralen Grenzwertsatzes werden
-unabhängig und identisch verteilte Zufallsvariablen vorausgesetzt. In der
-"Liapounov"
-Form werden nur unabhängig verteilte Zufallsvariablen vorausgesetzt. Der Beweis
-der
-"Lindeberg und Lévy" Form ist einfacher als der Beweis der "Liapounov" Form.
-Wir verzichten hier aber auf die Angabe von Beweisen.
+* Auf Beweise verzichten wir. Zur historischen Entwicklung siehe @fischer2011.
 
-* Zur mathematik-geschichtlichen Genese der Zentralen Grenzwertsätze siehe z.B. @fischer2011.
 
+# Zentrale Grenzwertsätze
+\footnotesize
+\begin{theorem}[Zentraler Grenzwertsatz nach de Moivre und Laplace]
+\justifying
+\normalfont
+Es sei $\mu \in ]0,1[$ fest. Für jedes $n \in \mathbb{N}$ sei
+\begin{equation}
+\xi_n \sim \mbox{Bin}(n,\mu).
+\end{equation}
+Weiterhin sei $P_{\zeta_n}$ die KVF der Zufallsvariablen
+\begin{equation}
+\zeta_n := \frac{\xi_n - n\mu}{\sqrt{n\mu(1-\mu)}}.
+\end{equation}
+Dann gilt für alle $z \in \mathbb{R}$
+\begin{equation}
+\lim_{n \to \infty} P_{\zeta_n}(z) = \Phi(z),
+\end{equation}
+wobei $\Phi$ die KVF der Standardnormalverteilung bezeichnet.
+\end{theorem}
+
+\footnotesize
+Bemerkungen
+
+* $\zeta_n$ ist für jedes $n$ auf Erwartungswert $0$ zentriert und auf Varianz
+  $1$ standardisiert.
+* Es gilt $\mathbb{E}(\xi_n) = n\mu$ und
+  $\mathbb{V}(\xi_n) = n\mu(1-\mu)$.
+* Die Zufallsvariablen $\zeta_n$ bleiben für jedes endliche $n$ diskret, obwohl
+  die Grenzverteilung kontinuierlich ist.
+* Für großes $n$ ergeben sich daraus die folgenden Normalapproximationen:
+\begin{equation}
+\xi_n \stackrel{a}{\sim} N\left(n\mu,n\mu(1-\mu)\right)
+\mbox{ und }
+\frac{\xi_n}{n} \stackrel{a}{\sim}
+N\left(\mu,\frac{\mu(1-\mu)}{n}\right).
+\end{equation}
+
+
+```{r, eval = FALSE, echo = FALSE}
+# figure setup
+cairo_pdf(
+file       = "./6-Abbildungen/wtfi-6-de-moivre-laplace.pdf",
+width      = 15,
+height     = 5,
+family     = "Arial")
+library(latex2exp)
+par(
+family     = "Arial",
+mfcol      = c(1,3),
+pty        = "m",
+bty        = "l",
+lwd        = 1,
+las        = 1,
+mgp        = c(2,1,0),
+xaxs       = "i",
+yaxs       = "i",
+cex        = 1.2,
+font.main  = 1,
+cex.main   = 1.3)
+
+# model formulation
+set.seed(0)                                                                    # random number generator
+s_max   = 1e3                                                                  # number of realizations per n
+s_all   = 1:s_max                                                              # simulation index vector
+n_all   = c(10,200)                                                             # number of Bernoulli trials
+mu      = 0.3                                                                  # success probability
+x_min   = -5                                                                   # minimum displayed standardized value
+x_max   = 5                                                                    # maximum displayed standardized value
+x_res   = 1e3                                                                  # standardized value grid resolution
+x       = seq(x_min,x_max,length.out = x_res)                                   # standardized value grid
+px      = dnorm(x,0,1)                                                          # standard normal density
+Px      = pnorm(x,0,1)                                                          # standard normal CDF
+Y       = matrix(NA_real_,nrow = s_max,ncol = length(n_all))                      # standardized binomial realizations
+
+# standardized binomial sampling
+for(n in seq_along(n_all)){
+    mu_n     = n_all[n]*mu                                                      # binomial expectation
+    sigsqr_n = n_all[n]*mu*(1-mu)                                               # binomial variance
+    for(s in s_all){
+        X_n      = rbinom(1,size = n_all[n],prob = mu)                           # binomial realization
+        Y[s,n]   = (X_n-mu_n)/sqrt(sigsqr_n)                                    # standardized realization
+    }
+
+    # histogram classes centered on the binomial lattice
+    breaks_n = (seq(-0.5,n_all[n]+0.5,by = 1)-mu_n)/sqrt(sigsqr_n)                # one class per possible value
+    hist(
+    Y[,n],
+    breaks = breaks_n,
+    col    = "gray90",
+    prob   = TRUE,
+    xlim   = c(x_min,x_max),
+    xlab   = "",
+    ylab   = "",
+    ylim   = c(0,0.6),
+    main   = sprintf("n = %d",n_all[n]))
+    lines(
+    x,
+    px,
+    lwd    = 2,
+    col    = "darkorange")
+
+    # continuous black x-axis drawn above the histogram and density
+    segments(
+    x0     = x_min,
+    y0     = 0,
+    x1     = x_max,
+    y1     = 0,
+    col    = "black",
+    lwd    = 1,
+    xpd    = NA)
+}
+
+# CDF and empirical CDFs
+plot(
+x,
+Px,
+type      = "l",
+col       = "darkorange",
+lwd       = 2,
+xlim      = c(x_min,x_max),
+ylim      = c(-0.1,1.1),
+xlab      = "",
+ylab      = "")
+lines(
+ecdf(Y[,1]),
+pch       = NA,
+verticals = TRUE,
+col       = "Gray70",
+lwd       = 2,
+lty       = 1)
+lines(
+ecdf(Y[,2]),
+pch       = NA,
+verticals = TRUE,
+col       = "Black",
+lwd       = 2,
+lty       = 1)
+legend(
+x_min,
+1,
+c(TeX("$\\Phi(z)$"),
+  TeX("$\\hat{P}_{\\zeta_n}(z),\\, n = 10$"),
+  TeX("$\\hat{P}_{\\zeta_n}(z),\\, n = 200$")),
+lty       = 1,
+cex       = 0.9,
+col       = c("darkorange","Gray70","Black"),
+lwd       = 2,
+x.intersp = 0.3,
+y.intersp = 1.0,
+seg.len   = 0.5,
+bty       = "n")
+dev.off()
+```
+
+# Zentrale Grenzwertsätze
+\small
+Beispiel ($\xi_n \sim \mbox{Bin}(n,\mu)$)
+
+\footnotesize
+* Es gilt $\mathbb{E}(\xi_n) = n\mu$ und
+  $\mathbb{V}(\xi_n) = n\mu(1-\mu)$.
+* Wir betrachten das Szenario $\xi_n \sim \mbox{Bin}(n,0.3)$.
+* Die linken Abbildungen zeigen flächennormierte Histogramme der Zufallsvariablen
+\begin{equation}
+\zeta_n := \frac{\xi_n-n\mu}{\sqrt{n\mu(1-\mu)}}
+\end{equation}
+basierend auf 1000 Realisationen von $\zeta_n$ für $n = 10$ und $n = 200$ sowie
+die WDF von $N(0,1)$.
+* Die rechte Abbildung zeigt die entsprechenden (empirischen) kumulativen
+  Verteilungsfunktionen.
+
+\vspace{1mm}
+```{r, echo = FALSE, out.width = "95%"}
+knitr::include_graphics("6-Abbildungen/wtfi-6-de-moivre-laplace.pdf")
+```
 
 # Zentrale Grenzwertsätze
 \footnotesize
@@ -855,7 +1025,7 @@ mit
 \mathbb{V}(\xi_i) =: \sigma^2 \in ]0,\infty[
 \mbox{ für alle } i \in \mathbb{N}.
 \end{equation}
-Weiterhin sei $P_{\zeta_n}$ die KVF der Zufallsvariable
+Weiterhin sei $P_{\zeta_n}$ die KVF der Zufallsvariablen
 \begin{equation}
 \zeta_n :=  \sqrt{n}\frac{\bar{\xi}_n - \mu}{\sigma}.
 \end{equation}
@@ -867,9 +1037,10 @@ wobei $\Phi$ die KVF der Standardnormalverteilung bezeichnet.
 \end{theorem}
 
 \footnotesize
-Bemerkung
+Bemerkungen
 
-* Die hier betrachtete Folgenkonvergenzart ist die sogenannte *Konvergenz in Verteilung*.
+* $\zeta_n$ ist für jedes $n$ auf Erwartungswert $0$ zentriert und auf Varianz
+  $1$ standardisiert.
 * Für großes $n$ ergeben sich daraus die folgenden Normalapproximationen:
 \begin{equation}
 \sum_{i=1}^n \xi_i \stackrel{a}{\sim} N(n\mu, n\sigma^2)
@@ -979,7 +1150,7 @@ Beispiel ($\xi_1,...,\xi_n \sim \chi^2(k)$)
 
 \footnotesize
 * Wir halten ohne Beweis fest, dass $\mathbb{E}(\xi_i) = k$ und $\mathbb{V}(\xi_i) = 2k$.
-* Wir betrachten das Szenario $\xi_i \sim \chi^2(3)$ für $i = 1,...,n$.
+* Wir betrachten das Szenario $\xi_1,...,\xi_n \sim \chi^2(3)$.
 * Die linken Abbildungen zeigen Histogrammschätzer der Wahrscheinlichkeitsdichte von
 \begin{equation}
 \zeta_n := \sqrt{n}\frac{\bar{\xi}_n - \mu}{\sigma}
@@ -994,6 +1165,7 @@ knitr::include_graphics("6-Abbildungen/wtfi-6-lindeberg-levy.pdf")
 
 # Zentrale Grenzwertsätze
 \footnotesize
+\vspace{3mm}
 \begin{theorem}[Zentraler Grenzwertsatz nach Liapounov]
 \justifying
 \normalfont
@@ -1005,11 +1177,11 @@ verteilte Zufallsvariablen mit
 \mbox{ für alle } i \in \mathbb{N}
 \end{equation}
 und
-\begin{equation}
+\begin{equation}\label{eq:liapounov}
 \mathbb{E}(|\xi_i - \mu_i|^3) < \infty \quad (i\in\mathbb{N}) \mbox{ und }
 \lim_{n \to \infty} \frac{\sum_{i=1}^n \mathbb{E}\left(|\xi_i - \mu_i|^3\right)}{(\sum_{i=1}^n \sigma_i^2)^{3/2}} = 0.
 \end{equation}
-Weiterhin sei $P_{\zeta_n}$ die KVF der Zufallsvariable
+Weiterhin sei $P_{\zeta_n}$ die KVF der Zufallsvariablen
 \begin{equation}
 \zeta_n := \frac{\sum_{i=1}^n \xi_i - \sum_{i=1}^n \mu_i}{\sqrt{\sum_{i=1}^n \sigma_i^2}}.
 \end{equation}
@@ -1019,13 +1191,133 @@ Dann gilt für alle $z\in\mathbb{R}$, dass
 \end{equation}
 wobei $\Phi$ die KVF der Standardnormalverteilung bezeichnet.
 \end{theorem}
+\vspace{-2mm}
 
 Bemerkungen
+\vspace{-2mm}
 
-* Die hier betrachtete Folgenkonvergenzart ist die sogenannte *Konvergenz in Verteilung*.
+* $\zeta_n$ ist für jedes $n$ auf Erwartungswert $0$ zentriert und auf Varianz
+  $1$ standardisiert.
+* Die dritten absoluten zentralen Momente gewichten große Abweichungen vom
+  Erwartungswert besonders stark.
+* Die Liapounov-Bedingung \eqref{eq:liapounov} begrenzt solche Abweichungen
+  relativ zur Streuung der Gesamtsumme.
+* Damit dominieren einzelne Summanden die Schwankungen der Gesamtsumme
+  asymptotisch nicht.
 * Für großes $n$ ergibt sich daraus die Normalapproximation $\sum_{i=1}^n \xi_i
 \stackrel{a}{\sim} N\left(\sum_{i=1}^n \mu_i, \sum_{i=1}^n
-\sigma_i^2\right)$. -->
+\sigma_i^2\right)$.
+
+
+# Zentrale Grenzwertsätze
+Normalverteilungsannahme für Fehler
+\footnotesize
+
+* \addtolength{\itemsep}{2mm}\justifying Modelliert man eine Datenvariable $y$
+  als Summe eines deterministischen Einflusses $\mu$ und der Summe
+\begin{equation}
+\varepsilon := \sum_{i=1}^{m} \xi_i
+\end{equation}
+einer Vielzahl von unabhängigen, erwartungswertzentrierten Zufallsvariablen
+$\xi_i$, die unbekannte Störeinflüsse beschreiben, so kann für großes $m$
+unter den Voraussetzungen eines Zentralen Grenzwertsatzes die Annahme
+\begin{equation}
+y = \mu + \varepsilon
+\quad\mbox{mit}\quad \varepsilon \sim N(0,\sigma^2)
+\end{equation}
+als Näherung begründet werden.
+
+* Wie wir später sehen werden, liegt diese Normalverteilungsannahme vielen
+  probabilistischen Modellen zugrunde.
+
+\vspace{2mm}
+\small
+Es ergeben sich mindestens zwei Fragen
+
+1. Wer hat diese Rechtfertigung wann und wie entwickelt?
+2. Warum nimmt man $\mathbb{E}(\varepsilon)=0$ an?
+
+
+# Zentrale Grenzwertsätze
+\vspace{3mm}
+\small
+Historische Entwicklung der Normalverteilungsannahme [@fischer2011]
+
+\footnotesize
+\vspace{-1mm}
+
+@gauss1809
+\vspace{-2mm}
+
+* Postuliert das Mittel gleich genauer Messungen als wahrscheinlichsten Wert.
+* Leitet daraus unter weiteren Annahmen die Normaldichte der Fehler ab.
+
+\vspace{-1.5mm}
+@laplace1810supplement
+\vspace{-2mm}
+
+* Begründet die Normalapproximation von Mittelwerten aus vielen Beobachtungen.
+* Stützt damit gewichtete kleinste Quadrate, nicht die Normalität einzelner Fehler.
+
+\vspace{-1.5mm}
+@hagen1837
+\vspace{-2mm}
+
+* Beschreibt Messfehler als Summen vieler gleich großer positiver und negativer
+  Einflüsse.
+* Leitet über die Binomialverteilung eine Normalapproximation des Gesamtfehlers her.
+* Setzt voraus, dass bekannte konstante Fehler vorab korrigiert wurden.
+* Betont, dass kein einzelner Einfluss den Gesamtfehler beherrschen sollte.
+
+\vspace{-1.5mm}
+@galton1890
+\vspace{-2mm}
+
+* Überträgt das Argument vieler kleiner unabhängiger Einflüsse auf biologische
+  Variation.
+* Unterscheidet Niveauunterschiede von der Streuung um die jeweiligen Mittelwerte.
+
+\vspace{-1.5mm}
+@student1908
+\vspace{-2mm}
+
+* Leitet unter Normalverteilung die exakte Verteilung der $t$-Statistik her.
+* Nutzt sie zur Inferenz über Mittelwerte bei kleinen Stichproben.
+
+\vspace{-1.5mm}
+@fisher1925b
+\vspace{-2mm}
+
+* Betont die exakte Normalität von Mittelwerten aus normalverteilten Beobachtungen.
+* Stellt ihr die asymptotische Normalität unter allgemeineren Voraussetzungen
+  gegenüber.
+
+
+# Zentrale Grenzwertsätze
+\small
+Erwartungswertzentrierung der Fehler
+\footnotesize
+
+* Im Modell $y=\mu+\varepsilon$ legt die Bedingung $\mathbb{E}(\varepsilon)=0$ den Lageparameter $\mu$ als Erwartungswert von $y$ fest. 
+
+* Bei endlichem Erwartungswert gilt
+\begin{equation}
+\mathbb{E}(y)=\mu+\mathbb{E}(\varepsilon),
+\qquad
+\mathbb{E}(\varepsilon)=0 \quad\Longleftrightarrow\quad \mu=\mathbb{E}(y).
+\end{equation}
+
+* Ohne diese Festlegung ist die Zerlegung nicht eindeutig. 
+
+* Ein konstanter Anteil kann zwischen Lageparameter und Fehler verschoben werden:
+\begin{equation}
+y=(\mu+c)+(\varepsilon-c)
+\qquad\mbox{für jedes }c\in\mathbb{R}.
+\end{equation}
+
+* Die Zentrierung beseitigt keine systematische Messabweichung, sondern wird in $\mu$ aufgenommen. 
+
+* Soll $\mu$ einen vorgegebenen wahren Wert bezeichnen, ist $\mathbb{E}(\varepsilon)=0$ eine zusätzliche Annahme.
 
 
 #
@@ -1044,28 +1336,41 @@ Zentrale Grenzwertsätze
 \vfill
 
 # Selbstkontrollfragen
-\setstretch{3}
+\setstretch{2.4}
 \footnotesize
 1. Geben Sie die Markov-Ungleichung wieder.
 1. Geben Sie die Chebyshev-Ungleichung wieder.
 1. Geben Sie die Cauchy-Schwarz-Ungleichung wieder.
 1. Geben Sie die Korrelationsungleichung wieder.
 1. Geben Sie das Schwache Gesetz der großen Zahlen wieder.
+1. Erläutern Sie den Zentralen Grenzwertsatz nach de Moivre und Laplace.
 1. Erläutern Sie den Zentralen Grenzwertsatz nach Lindeberg und Lévy.
-1. Warum sind die Zentralen Grenzwertsätze für die probabilistische Modellbildung wichtig?
+1. Erläutern Sie den Zentralen Grenzwertsatz nach Liapounov.
+1. Warum sind die Zentralen Grenzwertsätze für die probabilistische
+   Modellbildung wichtig?
 
 # Selbstkontrollfragen - Antworten
-\setstretch{2}
+\setstretch{1.5}
 \footnotesize
 1. Siehe Theorem (Markov-Ungleichung).
 1. Siehe Theorem (Chebyshev-Ungleichung).
 1. Siehe Theorem (Cauchy-Schwarz-Ungleichung).
 1. Siehe Theorem (Korrelationsungleichung).
 1. Siehe Theorem (Schwaches Gesetz der großen Zahlen).
+1. Der Zentrale Grenzwertsatz nach de Moivre und Laplace besagt, dass
+   zentrierte und standardisierte Binomialvariablen bei festem
+   $\mu\in]0,1[$ mit wachsendem $n$ asymptotisch
+   standardnormalverteilt sind.
 1. Der Zentrale Grenzwertsatz nach Lindeberg und Lévy besagt, dass die
-standardisierte
-Summe unabhängig und identisch verteilter Zufallsvariablen asymptotisch normalverteilt ist. 
-1. Die Zentralen Grenzwertsätze begründen die häufige Annahme normalverteilter "Stör-", "Fehler-", "Abweichungs-" oder "Unsicherheitsvariablen" in probabilistischen Modellen.
+   standardisierte Summe unabhängig und identisch verteilter Zufallsvariablen
+   asymptotisch normalverteilt ist.
+1. Der Zentrale Grenzwertsatz nach Liapounov besagt, dass die zentrierte und
+   standardisierte Summe unabhängiger, nicht notwendigerweise identisch
+   verteilter Zufallsvariablen unter der Liapounov-Bedingung asymptotisch
+   standardnormalverteilt ist.
+1. Die Zentralen Grenzwertsätze begründen die häufige Annahme normalverteilter
+   "Stör-", "Fehler-", "Abweichungs-" oder "Unsicherheitsvariablen" in
+   probabilistischen Modellen.
 
 # Referenzen
 \footnotesize
