@@ -399,26 +399,27 @@ Ausblick
 Das probabilistische Standardmodell von $n$ Datenpunkten hat die Form
 
 \begin{equation}
-\ups_i := \mu_i + \varepsilon_i, i = 1,...,n.
+y_i := \mu_i + \varepsilon_i, i = 1,...,n.
 \end{equation}
 
-Die Zufallsvariable $\ups_i$ dient dabei als das Modell des $i$ten Datenpunktes 
-$y_i \in \mathbb{R}$, d.h. $y_i$ wird als Realisierung von $\ups_i$ modelliert.
-Die Normalverteilung $\ups_i \sim N(\mu_i,\sigma^2)$ der Zufallsvariable $\ups_i$
+Der $i$-te beobachtete Datenpunkt wird als Realisierung der Zufallsvariable
+$y_i$ modelliert. Die Normalverteilung $y_i \sim N(\mu_i,\sigma^2)$
 ergibt sich dabei, wie wir später sehen werden, aus der linear-affinen
 Transformation
 der Zufallsvariable $\varepsilon_i$ unter der Abbildung
 $f(\varepsilon_i) := \mu_i + \varepsilon_i$.
 
 $\mu_i \in \mathbb{R}$ repräsentiert den deterministischen Aspekt des Datenpunktmodells
-und liefert die theoretische Erklärung für den Wert von $\ups_i$.  $\varepsilon_i \sim N(0,\sigma^2)$ 
+und liefert die theoretische Erklärung für den Wert von $y_i$.
+$\varepsilon_i \sim N(0,\sigma^2)$
 dagegen repräsentiert den stochastischen Aspekt des Datenpunktmodells und liefert 
 im Sinne der Zentralen Grenzwertsätze die theoretische Erklärung für die Differenz 
-von $\mu_i$ und $\ups_i$ als Resultat der Addition vieler weiterer Einflüsse in der 
-Generation von $\ups_i$ über $\mu_i$ hinaus.
+von $\mu_i$ und $y_i$ als Resultat der Addition vieler weiterer Einflüsse in der
+Generation von $y_i$ über $\mu_i$ hinaus.
 
-Statistiken und Schätzer, also Funktionen von $\ups_i, i = 1,...,n$, entsprechen damit im
-probabilistischen Standardmodell Transformationen von normalverteilten Zufallsvariablen. 
+Statistiken und Schätzer, also Funktionen von $y_i, i = 1,...,n$, entsprechen
+damit im probabilistischen Standardmodell Transformationen von normalverteilten
+Zufallsvariablen.
 
 #
 \setstretch{3}

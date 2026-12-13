@@ -17,6 +17,8 @@ Psychologiestudium.
 | 5 · Erwartungswerte | [PDF](5-Erwartungswerte/5-Erwartungswerte.pdf) |
 | 6 · Ungleichungen und Grenzwerte | [PDF](6-Ungleichungen-und-Grenzwerte/6-Ungleichungen-und-Grenzwerte.pdf) |
 | 7 · Transformationen der Normalverteilung | [PDF](7-Transformationen-der-Normalverteilung/7-Transformationen-der-Normalverteilung.pdf) |
+| 8 · Grundbegriffe frequentistischer Inferenz | [PDF](8-Grundbegriffe-frequentistischer-Inferenz/8-Grundbegriffe-frequentistischer-Inferenz.pdf) |
+| 9 · Punktschätzung | [PDF](9-Punktschätzung/9-Punktschätzung.pdf) |
 | Vorlesungsskript | [PDF](Vorlesungsskript/_book/Wahrscheinlichkeitstheorie-und-Frequentistische-Inferenz-2027.pdf) |
 
 Weitere Informationen zur Veranstaltung stehen auf der

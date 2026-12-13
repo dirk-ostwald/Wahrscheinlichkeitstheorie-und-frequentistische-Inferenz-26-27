@@ -47,6 +47,8 @@ book:
     - _src/_part_3/309-Grenzwerte.qmd
     - _src/_part_3/310-Transformationen.qmd
     - _src/_part_3/311-Normalverteilungen.qmd
+    - _src/_part_4/401-Frequentistische-Inferenz.qmd
+    - _src/_part_4/402-Punktschätzung.qmd
     - _src/Referenzen.qmd
 
 format:

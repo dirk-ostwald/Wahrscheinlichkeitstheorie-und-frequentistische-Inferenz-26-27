@@ -6,6 +6,10 @@
 % \rfoot. Alle Mathematik- und Layoutmakros der Quelle bleiben erhalten.
 % --------------------------------------------------------------------------- %
 
+% Eigene PDF-Sprungziele für unnummerierte Kapitel wie die Referenzen
+\newcommand*{\SkriptKapitelanker}[1]{\IfUseNumber{}{\phantomsection}}
+\AddtoDoHook{heading/begingroup/chapter}{\SkriptKapitelanker}
+
 % Fußzeile
 \rfoot{\scriptsize Wahrscheinlichkeitstheorie und frequentistische Inferenz
 $\vert$ \copyright $ $ 2027 Dirk Ostwald CC BY 4.0}

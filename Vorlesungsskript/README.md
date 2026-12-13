@@ -4,7 +4,7 @@ Das Quarto-Buch begleitet die Veranstaltung von Dirk Ostwald an der Otto-von-Gue
 
 ## Inhalte und Quellen
 
-Enthalten sind die Originalkapitel 300–311 aus dem PDWP-Lehrbuch in aufsteigender Reihenfolge sowie Vorbemerkungen und Referenzen. Die Verzeichnis-Junction `_src` bindet das Quellprojekt unter `C:\Home\Home\pdwp-online\dirk-ostwald.github.io` direkt ein. Kapitel, Abbildungen, Literatur und LaTeX-Makros werden dort gepflegt.
+Enthalten sind die Originalkapitel 300–311 und 400–402 aus dem PDWP-Lehrbuch in aufsteigender Reihenfolge sowie Vorbemerkungen und Referenzen. Die Verzeichnis-Junction `_src` bindet das Quellprojekt unter `C:\Home\Home\pdwp-online\dirk-ostwald.github.io` direkt ein. Kapitel, Abbildungen, Literatur und LaTeX-Makros werden dort gepflegt.
 
 ## Einrichtung und Rendern
 

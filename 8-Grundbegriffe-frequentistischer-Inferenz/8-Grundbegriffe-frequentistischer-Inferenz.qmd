@@ -1,0 +1,741 @@
+---
+fontsize: 8pt
+format:
+    beamer:
+        include-in-header: "8-Header.tex"
+        colorlinks: true
+        urlcolor: darkblue
+        linkcolor: darkblue
+        citecolor: darkblue
+bibliography: 8-Referenzen.bib
+link-citations: true
+---
+
+#  {.plain}
+\center
+\vfill
+```{r, echo = FALSE, out.width = "20%"}
+knitr::include_graphics("8-Abbildungen/wtfi-8-otto.png")
+```
+\vspace{3mm}
+
+\Large
+\resizebox{\linewidth}{!}{Wahrscheinlichkeitstheorie und frequentistische Inferenz}
+\vspace{1mm}
+
+\large
+BSc Psychologie WiSe 2026/27
+
+\vspace{5mm}
+\normalsize
+Prof. Dr. Dirk Ostwald
+\vfill
+
+#  {.plain}
+
+\vfill
+\center
+\huge
+\textcolor{black}{(8) Grundbegriffe frequentistischer Inferenz}
+\vfill
+
+#
+\large
+\setstretch{2.6}
+\vfill
+Frequentistische Inferenzmodelle
+
+Statistiken und Schätzer
+
+Standardannahmen und Standardproblemstellungen
+
+Selbstkontrollfragen
+\vfill
+
+#
+\large
+\setstretch{2.6}
+\vfill
+**Frequentistische Inferenzmodelle**
+
+Statistiken und Schätzer
+
+Standardannahmen und Standardproblemstellungen
+
+Selbstkontrollfragen
+\vfill
+
+# Frequentistische Inferenzmodelle
+\label{fol-inferenzmodell}
+\small
+
+\begin{definition}[Frequentistisches Inferenzmodell]
+\justifying
+Ein \textit{frequentistisches Inferenzmodell} ist ein Tupel
+\begin{equation}
+\mathcal{M} := (\mathcal{Y}, \mathcal{A}, \{\mathbb{P}_\theta \mid \theta \in \Theta\})
+\end{equation}
+bestehend aus einem \textit{Datenraum} $\mathcal{Y}$, einer $\sigma$-Algebra
+$\mathcal{A}$ auf $\mathcal{Y}$ und einer mindestens zweielementigen Menge
+$\{\mathbb{P}_\theta \mid \theta \in \Theta\}$ von Wahrscheinlichkeitsmaßen auf
+$(\mathcal{Y}, \mathcal{A})$, die durch $\theta \in \Theta$ indiziert sind. Die
+Menge $\Theta$ heißt \textit{Parameterraum} des frequentistischen Inferenzmodells.
+Ist $\Theta \subseteq \mathbb{R}^k$ für ein $k \in \mathbb{N}$, so heißt das
+frequentistische Inferenzmodell \textit{parametrisch}. Das Modell $\mathcal{M}$
+heißt \textit{diskret}, wenn $\mathcal{Y}$ endlich oder abzählbar ist und jedes
+$\mathbb{P}_\theta$ eine WMF $p_\theta$ besitzt. Es heißt \textit{stetig}, wenn
+$\mathcal{Y} \subset \mathbb{R}^n$ ist und jedes $\mathbb{P}_\theta$ eine WDF
+$p_\theta$ besitzt.
+\end{definition}
+
+Bemerkungen
+
+* Zu parametrischen Inferenzmodellen siehe @fisher1922 und @fisher1925a.
+* Zur maßtheoretischen Formulierung siehe @blackwell1951 und @lecam1977.
+* @mccullagh2002 diskutiert den Begriff des statistischen Modells.
+* @box1976 und @box1980 erörtern die Rolle von Modellen in der Wissenschaft.
+
+# Frequentistische Inferenzmodelle
+\label{fol-produktmodell}
+\small
+
+\begin{definition}[Frequentistisches Produktmodell]
+\justifying
+Gegeben seien ein frequentistisches Inferenzmodell
+\begin{equation}
+\mathcal{M}_0 := \left(\mathcal{Y}_0, \mathcal{A}_0, \{\mathbb{P}_\theta^0 \mid \theta \in \Theta\}\right)
+\end{equation}
+und ein Stichprobenumfang $n \in \mathbb{N}$. Das zu $\mathcal{M}_0$ gehörige
+\textit{$n$-fache frequentistische Produktmodell} ist dann das frequentistische
+Inferenzmodell
+\begin{equation}
+\mathcal{M} := \left(\mathcal{Y}, \mathcal{A}, \{\mathbb{P}_\theta \mid \theta \in \Theta\}\right)
+\end{equation}
+mit Datenraum, $\sigma$-Algebra und Wahrscheinlichkeitsmaßen
+\begin{equation}
+\mathcal{Y} := \mathcal{Y}_0^n, \qquad
+\mathcal{A} := \mathcal{A}_0^{\otimes n}, \qquad
+\mathbb{P}_\theta := (\mathbb{P}_\theta^0)^{\otimes n}.
+\end{equation}
+Dabei bezeichnet $\mathcal{Y}_0^n$ das $n$-fache kartesische Produkt von
+$\mathcal{Y}_0$ mit sich selbst, $\mathcal{A}_0^{\otimes n}$ die zugehörige
+Produkt-$\sigma$-Algebra und $(\mathbb{P}_\theta^0)^{\otimes n}$ das $n$-fache
+Produktmaß von $\mathbb{P}_\theta^0$ mit sich selbst.
+\end{definition}
+
+Bemerkungen
+
+* Beim *univariaten Produktmodell* ist $\mathcal{Y}_0$ eindimensional, etwa
+  $\mathcal{Y}_0 := \mathbb{R}$.
+* Beim *multivariaten Produktmodell* ist $\mathcal{Y}_0$ mehrdimensional, etwa
+  $\mathcal{Y}_0 := \mathbb{R}^m$ mit $m > 1$.
+
+# Frequentistische Inferenzmodelle
+\small
+
+\textcolor{black}{Daten und Datenrealisierungen}
+
+* Wir modellieren die Datenbeobachtung durch eine Zufallsvariable $y$ mit Werten
+  in $\mathcal{Y}$.
+* Ihre Verteilung ist eines der Wahrscheinlichkeitsmaße $\mathbb{P}_\theta$
+  des Inferenzmodells.
+* Wir nennen $y$ auch *Daten*, *Beobachtung*, *Messung* oder *Stichprobe*.
+* Eine Realisierung von $y$ heißt *Datensatz*, *Beobachtungswert*, *Messwert*
+  oder *Stichprobenwert*.
+
+\vspace{2mm}
+\textcolor{black}{Stichprobe im frequentistischen Produktmodell}
+
+Frequentistische Produktmodelle modellieren die $n$-fache unabhängige
+Wiederholung eines Zufallsvorgangs unter identischen Bedingungen. Im Falle eines
+frequentistischen Produktmodells ist die Stichprobe also ein Zufallsvektor
+\begin{equation}
+y := (y_1,\ldots,y_n) \sim \mathbb{P}_\theta
+\end{equation}
+mit unabhängig und identisch verteilten Zufallsvariablen
+\begin{equation}
+y_1,\ldots,y_n \sim \mathbb{P}_\theta^0.
+\end{equation}
+Im Falle eines univariaten Produktmodells sind die $y_i$ reellwertige
+Zufallsvariablen, im Falle eines multivariaten Produktmodells sind die $y_i$
+selbst Zufallsvektoren.
+
+# Frequentistische Inferenzmodelle
+\small
+
+\textcolor{black}{Wahrer, aber unbekannter Parameterwert}
+
+* Wir nehmen an, dass der Datensatz eine Realisierung von
+  $y \sim \mathbb{P}_\theta$ für ein festes $\theta \in \Theta$ ist.
+* Dieses $\theta$ nennen wir den *wahren, aber unbekannten Parameterwert*.
+* Wir wollen möglichst verlässliche Aussagen über $\theta$ oder Funktionen von
+  $\theta$ treffen.
+* Auch nach der Inferenz bleibt der wahre, aber unbekannte Parameterwert meist
+  ungewiss.
+* Bei der mathematischen Analyse betrachten wir alle möglichen Parameterwerte
+  $\theta \in \Theta$.
+* Daher kennzeichnen wir den wahren, aber unbekannten Parameterwert nicht
+  gesondert.
+
+\vspace{2mm}
+\textcolor{black}{Parameterabhängigkeit von Momenten}
+
+Sofern die entsprechenden Momente existieren, bezeichnen wir mit
+
+* $\mathbb{E}_\theta(y_i)$ den Erwartungswert der reellwertigen Zufallsvariable
+  $y_i$,
+* $\mathbb{V}_\theta(y_i)$ die Varianz dieser Zufallsvariable $y_i$,
+* $\mathbb{C}_\theta(y)$ die Kovarianzmatrix des Stichprobenzufallsvektors $y$.
+
+# Frequentistische Inferenzmodelle
+\label{fol-normal}
+\small
+
+\begin{block}{Beispiel (Normalverteilungsmodell)}
+\justifying
+Das \textit{Normalverteilungsmodell} ist das univariate parametrische Produktmodell
+\begin{equation}
+\mathcal{M} := \left(\mathcal{Y}, \mathcal{A}, \{\mathbb{P}_\theta \mid \theta \in \Theta\}\right)
+\end{equation}
+mit den folgenden Festlegungen
+\begin{equation}
+\mathcal{Y} := \mathbb{R}^n, \mathcal{A} := \mathcal{B}(\mathbb{R}^n),
+\mathbb{P}_\theta^0 := N(\mu,\sigma^2),
+\theta := (\mu, \sigma^2), \Theta := \mathbb{R} \times \mathbb{R}_{>0}.
+\end{equation}
+Die Familie der Wahrscheinlichkeitsmaße ist damit gegeben durch
+\begin{equation}
+\{\mathbb{P}_\theta \mid \theta \in \Theta\}
+:= \left\lbrace N(\mu,\sigma^2)^{\otimes n} \mid (\mu,\sigma^2)\in \mathbb{R} \times \mathbb{R}_{>0} \right\rbrace.
+\end{equation}
+Für die unabhängig und identisch verteilten Stichprobenvariablen gilt also
+\begin{equation}
+y_1,\ldots,y_n \sim N(\mu,\sigma^2) \quad\text{mit}\quad (\mu,\sigma^2)\in \mathbb{R} \times \mathbb{R}_{>0}.
+\end{equation}
+\end{block}
+
+Bemerkungen
+
+* Viele statistische Verfahren beruhen auf dem Normalverteilungsmodell.
+* Wir betrachten sie gemeinsam im Rahmen des Allgemeinen linearen Modells.
+* Additive normalverteilte Fehlerterme motivieren die Annahme normalverteilter
+  Daten.
+
+# Frequentistische Inferenzmodelle
+\label{fol-bernoulli}
+\small
+
+\begin{block}{Beispiel (Bernoullimodell)}
+\justifying
+Das \textit{Bernoullimodell} ist das univariate parametrische Produktmodell
+\begin{equation}
+\mathcal{M} := \left(\mathcal{Y}, \mathcal{A}, \{\mathbb{P}_\theta \mid \theta \in \Theta\}\right)
+\end{equation}
+mit den folgenden Festlegungen
+\begin{equation}
+\mathcal{Y} := \{0,1\}^n, \mathcal{A} := \mathcal{P}\left(\{0,1\}^n\right),
+\mathbb{P}_\theta^0 := \operatorname{Bern}(\mu),
+\theta := \mu, \Theta := [0,1].
+\end{equation}
+Die Familie der Wahrscheinlichkeitsmaße ist damit gegeben durch
+\begin{equation}
+\{\mathbb{P}_\theta \mid \theta \in \Theta\}
+:= \left\lbrace \operatorname{Bern}(\mu)^{\otimes n} \mid \mu \in [0,1] \right\rbrace.
+\end{equation}
+Für die unabhängig und identisch verteilten Stichprobenvariablen gilt also
+\begin{equation}
+y_1,\ldots,y_n \sim \operatorname{Bern}(\mu) \quad\text{mit}\quad \mu \in [0,1].
+\end{equation}
+\end{block}
+
+Bemerkungen
+
+* Mit dem Bernoullimodell lassen sich $n$ unabhängige Würfe derselben Münze
+  modellieren.
+* Dabei steht $1$ für Kopf und $0$ für Zahl. Der Parameter $\mu$ ist die
+  Wahrscheinlichkeit für Kopf.
+* In den folgenden Abschnitten dient uns das Bernoullimodell als Beispielmodell.
+
+#
+\large
+\setstretch{2.6}
+\vfill
+Frequentistische Inferenzmodelle
+
+**Statistiken und Schätzer**
+
+Standardannahmen und Standardproblemstellungen
+
+Selbstkontrollfragen
+\vfill
+
+# Statistiken und Schätzer
+\label{fol-statistik}
+\small
+
+\begin{definition}[Statistik]
+\justifying
+$\mathcal{M}$ sei ein frequentistisches Inferenzmodell mit Datenraum
+$\mathcal{Y}$ und zugehöriger $\sigma$-Algebra $\mathcal{A}$ und
+$(\Sigma,\mathcal{S})$ sei ein Messraum. Eine \textit{Statistik} ist dann eine messbare
+Abbildung
+\begin{equation}
+S: \mathcal{Y} \to \Sigma.
+\end{equation}
+\end{definition}
+
+Bemerkungen
+
+* Die Zufallsvariable $y$ nimmt Werte im Datenraum $\mathcal{Y}$ an.
+* Da $S$ messbar ist, ist $S(y)$ eine Zufallsvariable mit Werten in $\Sigma$.
+* Sowohl die Abbildung $S$ als auch die Zufallsvariable $S(y)$ heißen
+  *Statistik*.
+* Daten repräsentieren den Ausgang von Messvorgängen unter Unsicherheit.
+* Datenwissenschaftler:innen konstruieren Statistiken als Funktionen der Daten.
+* Statistiken ermöglichen Rückschlüsse auf die datengenerierenden Zufallsvorgänge.
+
+# Statistiken und Schätzer
+\small
+
+Beispiele für Statistiken
+
+$\mathcal{M}$ sei das Normalverteilungsmodell mit Stichprobenumfang $n \geq 2$.
+Dann sind beispielsweise die folgenden Abbildungen Statistiken.
+
+* Das *Stichprobenmittel*
+\begin{equation}
+\bar{y} : \mathbb{R}^n \to \mathbb{R},
+y \mapsto \bar{y}(y) := \frac{1}{n}\sum_{i=1}^n y_i,
+\end{equation}
+
+* Die *Stichprobenvarianz*
+\begin{equation}
+s^2: \mathbb{R}^n \to \mathbb{R}_{\ge 0},
+y \mapsto s^2(y) := \frac{1}{n-1}\sum_{i=1}^n (y_i - \bar{y}(y))^2,
+\end{equation}
+
+* Die *Stichprobenstandardabweichung*
+\begin{equation}
+s: \mathbb{R}^n \to \mathbb{R}_{\ge 0},
+y \mapsto s(y) := \sqrt{s^2(y)}.
+\end{equation}
+
+Die Schreibweise als Abbildung lässt die Zufälligkeit von $\bar{y}(y)$,
+$s^2(y)$ und $s(y)$ implizit.
+
+# Statistiken und Schätzer
+\label{fol-schaetzer}
+\small
+
+\begin{definition}[Schätzer]
+\justifying
+$\mathcal{M}$ sei ein frequentistisches Inferenzmodell, $(\Sigma, \mathcal{S})$
+sei ein Messraum und $\tau : \Theta \to \Sigma$ sei eine Abbildung, die jedem
+$\theta \in \Theta$ eine Kenngröße $\tau(\theta) \in \Sigma$ zuordnet. Dann
+heißt eine Statistik
+\begin{equation}
+\hat{\tau} : \mathcal{Y} \to \Sigma
+\end{equation}
+ein \textit{Schätzer} für $\tau$.
+\end{definition}
+
+Bemerkungen
+
+* Für $\tau(\theta) := \theta$ schätzen wir den Parameter $\theta$ selbst.
+* Für $\tau(\theta) := \theta_i$ schätzen wir die $i$-te Komponente von
+  $\theta \in \mathbb{R}^d$ mit $d > 1$.
+* Für $\tau(\theta) := \mathbb{E}_\theta(y_1)$ schätzen wir den Erwartungswert
+  von $y_1$.
+* Für $\tau(\theta) := \mathbb{V}_\theta(y_1)$ schätzen wir die Varianz von
+  $y_1$.
+
+Für $\tau(\theta) := \theta$ schreibt man üblicherweise $\hat{\theta}$.
+Ein *Punktschätzer* ordnet einer Datenrealisierung einen einzelnen Wert im Raum
+der zu schätzenden Kenngröße zu. Sowohl die Abbildung $\hat{\tau}$ als auch
+die Zufallsvariable $\hat{\tau}(y)$ bezeichnet man als *Schätzer*. Eine
+Realisierung von $\hat{\tau}(y)$ heißt *Schätzwert*.
+
+Die *Schätzgütekriterien* behandeln wir in Vorlesungseinheit (9) Punktschätzung.
+
+# Statistiken und Schätzer
+\small
+
+Beispiele für Schätzer im Normalverteilungsmodell
+
+$\mathcal{M}$ sei das Normalverteilungsmodell. Dann ist das Stichprobenmittel
+$\bar{y} : \mathbb{R}^n \to \mathbb{R}$ ein Schätzer für
+\begin{equation}
+\tau: \mathbb{R} \times \mathbb{R}_{>0} \to \mathbb{R},
+(\mu, \sigma^2) \mapsto \tau(\mu,\sigma^2) := \mu.
+\end{equation}
+Ebenso ist $\bar{y}$ ein Schätzer für
+\begin{equation}
+\tau: \mathbb{R} \times \mathbb{R}_{>0} \to \mathbb{R},
+(\mu, \sigma^2) \mapsto \tau(\mu,\sigma^2) := \mathbb{E}_{\mu,\sigma^2}(y_1).
+\end{equation}
+
+Weiterhin ist die konstante Funktion
+\begin{equation}
+\hat{\tau} : \mathbb{R}^n \to \mathbb{R}_{>0}, y \mapsto \hat{\tau}(y) := 42
+\end{equation}
+ein Schätzer für
+\begin{equation}
+\tau : \mathbb{R} \times \mathbb{R}_{>0} \to \mathbb{R}_{>0},
+(\mu, \sigma^2) \mapsto \tau(\mu,\sigma^2) := \sigma^2.
+\end{equation}
+
+Die Definition eines Schätzers sagt also noch nichts über seine Güte aus.
+
+#
+\large
+\setstretch{2.6}
+\vfill
+Frequentistische Inferenzmodelle
+
+Statistiken und Schätzer
+
+**Standardannahmen und Standardproblemstellungen**
+
+Selbstkontrollfragen
+\vfill
+
+# Standardannahmen und Standardproblemstellungen
+\label{fol-annahmen}
+\footnotesize
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+
+\textcolor{black}{Datenanalytische Standardannahmen}
+
+Es sei $\mathcal{M}$ ein univariates parametrisches frequentistisches
+Produktmodell und es seien
+\begin{equation}
+y_1,\ldots,y_n \sim \mathbb{P}_\theta^0
+\end{equation}
+die unabhängig und identisch verteilten Stichprobenvariablen. Für den
+Stichprobenzufallsvektor gilt
+\begin{equation}
+y := (y_1,\ldots,y_n) \sim \mathbb{P}_\theta
+\quad\text{mit}\quad
+\mathbb{P}_\theta := (\mathbb{P}_\theta^0)^{\otimes n}.
+\end{equation}
+
+Ein konkret vorliegender Datensatz ist nach unserer Annahme eine der
+möglichen Realisierungen von $y$ unter $\mathbb{P}_\theta$ mit wahrem, aber
+unbekanntem Parameterwert $\theta \in \Theta$.
+
+\vspace{2mm}
+\textcolor{black}{Wiederholte Datenerhebung}
+
+Wir stellen uns vor, dass wir die Datenerhebung unter identischen Bedingungen
+beliebig oft unabhängig wiederholen. Der wahre, aber unbekannte Parameterwert
+$\theta$ bleibt dabei über alle Wiederholungen hinweg unverändert.
+
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item[] Datenrealisierung $y^{(1)} := \left(y_1^{(1)},\ldots,y_n^{(1)}\right)$
+        mit $\bar{y}^{(1)} = \frac{1}{n}\sum_{i=1}^n y_i^{(1)}$
+\item[] Datenrealisierung $y^{(2)} := \left(y_1^{(2)},\ldots,y_n^{(2)}\right)$
+        mit $\bar{y}^{(2)} = \frac{1}{n}\sum_{i=1}^n y_i^{(2)}$
+\item[] Datenrealisierung $y^{(3)} := \left(y_1^{(3)},\ldots,y_n^{(3)}\right)$
+        mit $\bar{y}^{(3)} = \frac{1}{n}\sum_{i=1}^n y_i^{(3)}$
+\item[] Datenrealisierung $y^{(4)} := \left(y_1^{(4)},\ldots,y_n^{(4)}\right)$
+        mit $\bar{y}^{(4)} = \frac{1}{n}\sum_{i=1}^n y_i^{(4)}$
+\item[] Datenrealisierung $y^{(5)} := \left(y_1^{(5)},\ldots,y_n^{(5)}\right)$
+        mit $\bar{y}^{(5)} = \frac{1}{n}\sum_{i=1}^n y_i^{(5)}$
+\end{itemize}
+
+# Standardannahmen und Standardproblemstellungen
+\label{fol-aufgaben}
+\small
+
+\textcolor{black}{(1) Punktschätzung}
+
+Ziel der Punktschätzung ist es, auf Grundlage eines beobachteten Datensatzes
+einen im frequentistischen Sinne möglichst guten Tipp für den wahren, aber
+unbekannten Parameterwert oder eine Funktion dieses Parameterwerts abzugeben.
+
+\vspace{2mm}
+\textcolor{black}{(2) Konfidenzintervallbestimmung}
+
+Ziel der Konfidenzintervallbestimmung ist es, auf Grundlage eines beobachteten
+Datensatzes ein möglichst kurzes Intervall anzugeben, das bei wiederholter
+Anwendung des Verfahrens den wahren, aber unbekannten Parameterwert mit einer
+vorgegebenen Wahrscheinlichkeit überdeckt.
+
+\vspace{2mm}
+\textcolor{black}{(3) Hypothesentests}
+
+Ziel eines Hypothesentests ist es, anhand der angenommenen Datenverteilung
+und der beobachteten Daten möglichst zuverlässig zu entscheiden, in welcher von
+zwei sich gegenseitig ausschließenden Untermengen des Parameterraums der wahre,
+aber unbekannte Parameterwert liegt.
+
+# Standardannahmen und Standardproblemstellungen
+\label{fol-uebersicht}
+\small
+
+```{r, echo = FALSE, out.width = "100%", fig.align = "center"}
+knitr::include_graphics("8-Abbildungen/wtfi-8-frequentistische-inferenz.pdf")
+```
+
+# Standardannahmen und Standardproblemstellungen
+\small
+
+\textcolor{black}{Güte frequentistischer Inferenzverfahren}
+
+* *Frequentistische Inferenzverfahren* dienen der Lösung dieser drei Probleme.
+* Ihre Güte beurteilen wir anhand der Verteilungen der verwendeten Statistiken.
+* Dabei betrachten wir jeden möglichen wahren, aber unbekannten Parameterwert
+  $\theta \in \Theta$.
+
+\vspace{2mm}
+\textcolor{black}{Beispiel Stichprobenmittel}
+
+Bei jeder Wiederholung berechnen wir das Stichprobenmittel. Die Werte
+$\bar{y}^{(1)},\bar{y}^{(2)},\bar{y}^{(3)},\ldots$ sind Realisierungen derselben
+Zufallsvariable $\bar{y}_n$. Wie ist $\bar{y}_n$ unter $\mathbb{P}_\theta$
+verteilt?
+
+\vspace{2mm}
+Die Güte eines frequentistischen Inferenzverfahrens bezieht sich auf sein
+Verhalten bei wiederholter Anwendung. Im Regelfall liegt allerdings nur ein
+einzelner Datensatz vor. Auch ein im frequentistischen Sinne gutes Verfahren
+kann in diesem Einzelfall zu einer erheblichen Fehleinschätzung führen.
+
+# Standardannahmen und Standardproblemstellungen
+\label{fol-nullhypothese}
+\small
+
+\textcolor{black}{Nullhypothese und Alternativhypothese}
+
+Bei Hypothesentests betrachten wir zwei sich gegenseitig ausschließende
+Untermengen $\Theta_0$ und $\Theta_1$ des Parameterraums $\Theta$ mit
+\begin{equation}
+\Theta_0 \cup \Theta_1 = \Theta
+\quad\text{und}\quad
+\Theta_0 \cap \Theta_1 = \emptyset.
+\end{equation}
+
+* Laut *Nullhypothese* $H_0$ liegt der wahre, aber unbekannte
+  Parameterwert $\theta$ in $\Theta_0$.
+* Laut *Alternativhypothese* $H_1$ liegt der wahre, aber unbekannte
+  Parameterwert $\theta$ in $\Theta_1$.
+
+Häufig entspricht die Nullhypothese der Annahme, dass ein interessierender
+Effekt *nicht* existiert.
+
+\vspace{2mm}
+\textcolor{black}{Stärke empirischer Evidenz}
+
+Zur Beurteilung der *Stärke empirischer Evidenz* gegen eine Nullhypothese
+betrachtet man die Verteilungen sogenannter *Teststatistiken* unter der Annahme
+der Gültigkeit der Nullhypothese.
+
+# Standardannahmen und Standardproblemstellungen
+\footnotesize
+
+Beispiel | Veränderung der Depressionssymptomatik im Verlauf einer Psychotherapie
+
+Bei $n = 12$ Patient:innen wird vor und nach der Therapie jeweils der
+BDI-II-Score [@beck1961; @beck1996] erhoben. Vom Wert vor der Therapie ziehen
+wir den Wert nach der Therapie ab. Diese Prä-Post-Differenz heißt `dBDI`.
+
+```{r, echo = FALSE, out.width = "73%", fig.align = "center"}
+knitr::include_graphics("8-Abbildungen/wtfi-8-messplan.pdf")
+```
+
+```{r, eval = FALSE, echo = FALSE}
+# Datensimulation
+set.seed(1)
+n      = 12                                             # Anzahl der Patient:innen
+mu     = 2                                              # Erwartungswert der Prä-Post-Differenz
+sigsqr = 20                                             # Varianz der Prä-Post-Differenz
+D      = data.frame(i = seq_len(n), dBDI = round(rnorm(n, mu, sqrt(sigsqr))))
+
+# Datenspeicherung
+fname  = "./8-Daten/8-Grundbegriffe-frequentistischer-Inferenz.csv"
+write.csv(D, file = fname, row.names = FALSE)
+```
+
+# Standardannahmen und Standardproblemstellungen
+\footnotesize
+
+Beispiel | Veränderung der Depressionssymptomatik im Verlauf einer Psychotherapie
+
+\textcolor{black}{Simulierter Datensatz}
+
+```{r, echo = TRUE}
+fname = "./8-Daten/8-Grundbegriffe-frequentistischer-Inferenz.csv"
+D     = read.csv(fname, header = TRUE)
+```
+
+\renewcommand{\arraystretch}{0.96}
+
+:::: {.columns .onlytextwidth .vcenter}
+::: {.column width="26%"}
+
+```{r, echo = FALSE}
+knitr::kable(D, format = "pipe", align = "rr")
+```
+
+:::
+
+::: {.column width="71%"}
+
+\small
+\vspace{5mm}
+
+Die Spalte `i` kennzeichnet die Patient:in. Die Spalte `dBDI` enthält die
+jeweilige Prä-Post-Differenz der BDI-II-Scores.
+
+\vspace{2mm}
+Veränderung der Depressionssymptomatik
+
+* Bei positiven Werten nimmt die Symptomatik ab.
+* Bei Werten um null bleibt sie weitgehend unverändert.
+* Bei negativen Werten nimmt die Symptomatik zu.
+
+:::
+::::
+
+# Standardannahmen und Standardproblemstellungen
+\small
+
+Beispiel | Veränderung der Depressionssymptomatik im Verlauf einer Psychotherapie
+
+\textcolor{black}{Modell der BDI-II-Score-Reduktion}
+
+Für jeden der $n := 12$ `dBDI`-Werte legen wir nun das Modell
+\begin{equation}
+\label{eq-bdimodell}
+y_{i} := \mu + \varepsilon_{i} \mbox{ mit } \varepsilon_{i} \sim N(0,\sigma^2) \mbox{ u.i.v. für } i = 1,\ldots,n
+\end{equation}
+zugrunde. Damit wird der `dBDI`-Wert der $i$-ten Patient:in also mithilfe einer
+über die Gruppe von Patient:innen im Erwartungswert identischen
+BDI-II-Score-Reduktion $\mu \in \mathbb{R}$ und einer patientenspezifischen
+normalverteilten BDI-II-Score-Reduktionsabweichung $\varepsilon_i$ erklärt und
+es wird angenommen, dass diese Reduktionsabweichungen zwischen Patient:innen
+unabhängig sind.
+
+Intuitiv wird also davon ausgegangen, dass im Verlauf der Therapie bei allen
+Patient:innen die gleiche BDI-II-Score-Reduktion $\mu$ zu erwarten ist und dass
+sich die Unterschiede in den beobachteten `dBDI`-Werten durch eine Vielzahl
+weiterer Zufallsvorgänge, die in der Summe normalverteilt und zentriert sind,
+erklären lassen.
+
+Alternativ lassen sich diese Abweichungen als Ausdruck der Unsicherheit bei der
+Vorhersage der individuellen BDI-II-Score-Reduktion mit dem Modell in
+Gleichung \eqref{eq-bdimodell} verstehen.
+
+# Standardannahmen und Standardproblemstellungen
+\footnotesize
+
+Beispiel | Veränderung der Depressionssymptomatik im Verlauf einer Psychotherapie
+
+Aus Gleichung \eqref{eq-bdimodell} folgt dann
+\begin{equation}
+y_1,\ldots,y_n \sim N(\mu,\sigma^2).
+\end{equation}
+Denn für $i = 1,\ldots,n$ gilt
+\begin{equation}
+y_i = f(\varepsilon_i)
+\quad\text{mit}\quad
+f : \mathbb{R} \to \mathbb{R},\ e_i \mapsto f(e_i) := e_i + \mu.
+\end{equation}
+Für die WDFen der $y_i$ ergibt sich damit für $x \in \mathbb{R}$
+\begin{equation}
+\begin{split}
+p_{y_i}(x)
+& = \frac{1}{|1|} p_{\varepsilon_i}\left(\frac{x - \mu}{1}\right)                     \\
+& = N\left(x - \mu; 0, \sigma^2\right)                                               \\
+& = \frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{1}{2\sigma^2}(x - \mu - 0)^2\right) \\
+& = \frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{1}{2\sigma^2}(x - \mu)^2\right)     \\
+& = N(x; \mu,\sigma^2).
+\end{split}
+\end{equation}
+Da die $\varepsilon_1,\ldots,\varepsilon_n$ unabhängig sind und jedes $y_i$ eine
+messbare Funktion von $\varepsilon_i$ ist, sind auch die $y_1,\ldots,y_n$
+unabhängig.
+
+# Standardannahmen und Standardproblemstellungen
+\small
+
+Beispiel | Veränderung der Depressionssymptomatik im Verlauf einer Psychotherapie
+
+\textcolor{black}{Standardproblemstellungen}
+
+(1) Was sind auf Grundlage der beobachteten Daten möglichst gute Tipps für die
+wahren, aber unbekannten Parameterwerte $\mu$ und $\sigma^2$, also den wahren,
+aber unbekannten Erwartungswert und die wahre, aber unbekannte Varianz der
+BDI-II-Score-Reduktion? Wie groß ist also die zu erwartende
+BDI-II-Score-Reduktion und wie stark variieren die individuellen
+BDI-II-Score-Reduktionen zwischen den Patient:innen?
+
+(2) Wie lässt sich für den wahren, aber unbekannten Erwartungswert der
+BDI-II-Score-Reduktion ein Konfidenzintervall mit einer vorgegebenen
+Überdeckungswahrscheinlichkeit bestimmen? Wie präzise ist die resultierende
+Intervallschätzung?
+
+(3) Sprechen die beobachteten Daten gegen die Nullhypothese einer erwarteten
+BDI-II-Score-Reduktion von null ($H_0 : \mu = 0$) zugunsten der
+Alternativhypothese einer von null verschiedenen erwarteten
+BDI-II-Score-Reduktion ($H_1 : \mu \neq 0$)? Mit welchen
+Fehlerwahrscheinlichkeiten ist das verwendete Testverfahren verbunden?
+
+#
+\large
+\setstretch{2.6}
+\vfill
+Frequentistische Inferenzmodelle
+
+Statistiken und Schätzer
+
+Standardannahmen und Standardproblemstellungen
+
+**Selbstkontrollfragen**
+\vfill
+
+# Selbstkontrollfragen
+\footnotesize
+
+\setstretch{2.5}
+
+1. Geben Sie die Definition eines parametrischen frequentistischen
+   Inferenzmodells wieder.
+1. Was ist der Unterschied zwischen einem univariaten und einem multivariaten
+   Produktmodell?
+1. Geben Sie die Definition des Normalverteilungsmodells wieder.
+1. Geben Sie die Definition des Bernoullimodells wieder.
+1. Geben Sie die Definition des Begriffs der Statistik wieder.
+1. Geben Sie die Definition des Begriffs des Schätzers wieder.
+1. Erläutern Sie die Standardproblemstellungen der frequentistischen Inferenz.
+1. Erläutern Sie die Standardannahmen der frequentistischen Inferenz.
+
+# Selbstkontrollfragen - Antworten
+\small
+
+1. Siehe Definition des frequentistischen Inferenzmodells auf
+   Folie \ref{fol-inferenzmodell}.
+
+1. Bei einem univariaten Produktmodell ist der Datenraum $\mathcal{Y}_0$ einer
+   einzelnen Beobachtung eindimensional. Bei einem multivariaten Produktmodell
+   ist $\mathcal{Y}_0$ mehrdimensional. Entscheidend ist die Dimension der
+   einzelnen Beobachtung $y_i$, unabhängig vom Stichprobenumfang $n$
+   (Folie \ref{fol-produktmodell}).
+
+1. Siehe Beispiel zum Normalverteilungsmodell auf Folie \ref{fol-normal}.
+
+1. Siehe Beispiel zum Bernoullimodell auf Folie \ref{fol-bernoulli}.
+
+1. Siehe Definition der Statistik auf Folie \ref{fol-statistik}.
+
+1. Siehe Definition des Schätzers auf Folie \ref{fol-schaetzer}.
+
+1. Siehe Folien \ref{fol-aufgaben} und \ref{fol-uebersicht}.
+
+1. Siehe Folie \ref{fol-annahmen}.
+
+# Referenzen
+\footnotesize
+\setstretch{1.13}

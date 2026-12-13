@@ -646,7 +646,8 @@ sich 0, wenn $n\to\infty$.
 \footnotesize
 \underline{Beweis}
 
-Mit der Linearkombinationseigenschaft des Erwartungswerts gilt zunächst, dass 
+Aus dem Theorem *Erwartungswert bei linear-affiner Kombination von
+Zufallsvariablen* folgt zunächst
 \begin{equation}
 \mathbb{E}\left(\bar{\xi}_n\right)
 = \mathbb{E}\left(\frac{1}{n}\sum_{i=1}^n \xi_i\right)
@@ -655,10 +656,11 @@ Mit der Linearkombinationseigenschaft des Erwartungswerts gilt zunächst, dass
 = \mathbb{E}\left(\xi_i\right)
 = \mu.
 \end{equation}
-Der Erwartungswert $\mu$ der $i$ten Stichprobenvariable $\xi_i$ stimmt also mit dem
-Erwartungswert des Stichprobenmittels $\bar{\xi}_n$ überein. Weiterhin halten 
-wir fest, dass mit der Linearkombinationseigenschaft bei Unabhängigkeit der Varianz gilt, 
-dass
+Der Erwartungswert $\mu$ der $i$ten Stichprobenvariable $\xi_i$ stimmt also mit
+dem Erwartungswert des Stichprobenmittels $\bar{\xi}_n$ überein. Wegen der
+Unabhängigkeit der Stichprobenvariablen verschwinden die Kovarianzen für
+verschiedene Indizes. Aus dem Theorem *Varianz einer Linearkombination von
+Zufallsvariablen* folgt daher für $i=1,\ldots,n$
 \begin{equation}
 \mathbb{V}\left(\bar{\xi}_n\right)
 = \mathbb{V}\left(\frac{1}{n}\sum_{i=1}^n \xi_i\right)
@@ -666,8 +668,9 @@ dass
 =  \frac{1}{n^2}n\mathbb{V}\left(\xi_i\right)
 = \frac{\mathbb{V}\left(\xi_i\right)}{n}.
 \end{equation}
-für $i=1,...,n$. Die Varianz des Stichprobenmittels ergibt sich also durch Teilen der Varianz
-der $i$ten Stichprobenvariable durch $n$. Mit der Chebyshev-Ungleichung gilt dann aber
+Die Varianz des Stichprobenmittels ergibt sich also durch Teilen der Varianz
+der $i$ten Stichprobenvariable durch $n$. Mit der Chebyshev-Ungleichung gilt
+dann aber
 \begin{equation}
 \mathbb{P}(|\bar{\xi}_n - \mathbb{E}\left(\bar{\xi}_n\right)| \ge \epsilon) 
 \le \frac{\mathbb{V}\left(\bar{\xi}_n\right)}{\epsilon^2}
