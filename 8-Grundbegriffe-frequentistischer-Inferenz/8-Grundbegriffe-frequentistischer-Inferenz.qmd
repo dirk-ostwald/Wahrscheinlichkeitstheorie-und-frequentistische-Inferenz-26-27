@@ -736,6 +736,14 @@ Standardannahmen und Standardproblemstellungen
 
 1. Siehe Folie \ref{fol-annahmen}.
 
+# Bayesianische Inferenz
+\small
+
+```{r, echo = FALSE, out.width = "100%", fig.align = "center"}
+knitr::include_graphics("8-Abbildungen/wtfi-8-bayesianische-inferenz.pdf")
+```
+
+
 # Referenzen
 \footnotesize
 \setstretch{1.13}
